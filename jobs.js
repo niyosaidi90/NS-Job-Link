@@ -1,397 +1,589 @@
-// NS WorkLink — Job listings data
+// NS Job Link — Job listings data
 // ─────────────────────────────────────────────────────────────────────────────
-// To add a job: copy one block, paste it at the end of the array, update values.
-// To remove a job: delete its entire { ... } block.
-// To edit a job: find it by title or id and change the values.
+// REGION VALUES: "Rwanda" | "Remote/International"
+// To add a job: copy a block, paste before the closing ]; and update all fields.
+// To remove: delete the entire { ... } block including the trailing comma.
+// To edit:   find by title or id and change the values directly.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const JOBS_DATA = [
+
+  // ── RWANDA JOBS ──────────────────────────────────────────────────────────
+
   {
     "id": 1,
-    "title": "Senior Distributed Systems Engineer",
-    "company": "Aether Cloud Infrastructure",
-    "initials": "AC",
+    "title": "ICT Officer",
+    "company": "Rwanda Development Board (RDB)",
+    "initials": "RD",
     "logo": "blue",
-    "department": "Platform Engineering",
-    "location": "London, UK / Remote EMEA",
-    "type": "Full-time",
-    "workplace": "Remote",
-    "experience": "Experienced",
-    "posted": "Posted 18 Oct 2026",
-    "salaryMin": 110000,
-    "salaryMax": 145000,
-    "currency": "£",
-    "salaryPeriod": "yr",
-    "visaSponsored": true,
-    "featured": true,
-    "applyUrl": "https://careers.aetherinfra.io/jobs/distributed-eng",
-    "description": "Architect resilient distributed control planes and low-latency storage fabrics servicing tier-1 enterprise workloads across 14 global availability zones.",
-    "responsibilities": [
-      "Design and implement distributed consensus protocols at scale.",
-      "Own reliability of storage fabrics across 14 global availability zones.",
-      "Lead architectural reviews and mentor senior engineers.",
-      "Drive zero-downtime database cluster migration projects."
-    ],
-    "requirements": [
-      "6+ years experience in distributed systems (Go, Rust, or C++).",
-      "Production experience with Raft/Paxos consensus implementations.",
-      "Deep knowledge of Linux networking, eBPF, and kernel tuning.",
-      "Demonstrated experience with zero-downtime database cluster migrations."
-    ],
-    "benefits": [
-      "Worldwide private healthcare & family coverage",
-      "Home office setup stipend (£2,500)",
-      "Flexible working hours across UTC-2 to UTC+4",
-      "Generous parental leave & 35 paid vacation days"
-    ]
-  },
-  {
-    "id": 2,
-    "title": "Lead Product Designer (Design Systems)",
-    "company": "FinSphere Global",
-    "initials": "FG",
-    "logo": "purple",
-    "department": "Experience Architecture",
-    "location": "Zurich, Switzerland / Hybrid",
-    "type": "Full-time",
-    "workplace": "Hybrid",
-    "experience": "Experienced",
-    "posted": "Posted 19 Oct 2026",
-    "salaryMin": 135000,
-    "salaryMax": 165000,
-    "currency": "€",
-    "salaryPeriod": "yr",
-    "visaSponsored": true,
-    "featured": true,
-    "applyUrl": "https://finsphere.ch/careers/lead-design-system",
-    "description": "Evolve a multi-platform component ecosystem used by over 40 million global institutional clients, governing design tokens, typography, accessibility, and design-to-code pipelines.",
-    "responsibilities": [
-      "Own design token architecture and typography rules across all platforms.",
-      "Conduct accessibility audits and enforce W3C compliance.",
-      "Build and maintain design-to-code pipelines with engineering teams.",
-      "Lead a team of 4 product designers across web and mobile."
-    ],
-    "requirements": [
-      "5+ years leading design systems in high-complexity fintech or SaaS.",
-      "Mastery of Figma variable collections, design token architecture, and W3C accessibility.",
-      "Comfortable writing React/CSS token pipelines.",
-      "Strong portfolio demonstrating system-scale transformation."
-    ],
-    "benefits": [
-      "Pension matching up to 9%",
-      "Relocation assistance to Switzerland if needed",
-      "Annual learning budget (€3,000)",
-      "Quarterly team offsites in European hubs"
-    ]
-  },
-  {
-    "id": 3,
-    "title": "Machine Learning Infrastructure Specialist",
-    "company": "NeuroScale Technologies",
-    "initials": "NT",
-    "logo": "dark",
-    "department": "Applied AI",
-    "location": "Singapore / Remote APAC",
-    "type": "Full-time",
-    "workplace": "Remote",
-    "experience": "Experienced",
-    "posted": "Posted 17 Oct 2026",
-    "salaryMin": 120000,
-    "salaryMax": 155000,
-    "currency": "$",
-    "salaryPeriod": "yr",
-    "visaSponsored": false,
-    "featured": false,
-    "applyUrl": "https://neuroscale.ai/careers/ml-infra",
-    "description": "Optimize high-throughput model serving pipelines, Triton inference servers, and custom vLLM orchestration on massive multi-GPU clusters.",
-    "responsibilities": [
-      "Profile and optimize model inference latency on multi-GPU clusters.",
-      "Maintain and extend Triton and vLLM orchestration pipelines.",
-      "Collaborate with research teams to deploy new model architectures.",
-      "Manage Kubernetes GPU operator and Slurm scheduling systems."
-    ],
-    "requirements": [
-      "Strong proficiency in Python, CUDA C++, and PyTorch internals.",
-      "Hands-on experience with TensorRT-LLM, Triton, and vLLM profiling.",
-      "Kubernetes orchestration with GPU operator and Slurm scheduling.",
-      "Experience optimizing memory bandwidth and KV-cache sharding."
-    ],
-    "benefits": [
-      "Stock options in high-growth AI venture",
-      "Global nomad travel stipend ($3,000/yr)",
-      "Comprehensive wellness and mental health insurance",
-      "Flexible equipment choice (Apple Silicon or Linux workstations)"
-    ]
-  },
-  {
-    "id": 4,
-    "title": "International Technical Recruiter",
-    "company": "Atlas Talent Partners",
-    "initials": "AT",
-    "logo": "green",
-    "department": "People & Operations",
-    "location": "Berlin, Germany",
-    "type": "Full-time",
-    "workplace": "Hybrid",
-    "experience": "Intermediate",
-    "posted": "Posted 16 Oct 2026",
-    "salaryMin": 68000,
-    "salaryMax": 84000,
-    "currency": "€",
-    "salaryPeriod": "yr",
-    "visaSponsored": true,
-    "featured": false,
-    "applyUrl": "https://atlastalent.eu/join/recruiter",
-    "description": "Drive full-lifecycle technical recruitment for high-growth tech companies expanding across Europe, North America, and Southeast Asia, specialising in cross-border visa compliance.",
-    "responsibilities": [
-      "Manage full-cycle recruiting for engineering and product roles.",
-      "Advise candidates on EU Blue Card and UK Skilled Worker visa processes.",
-      "Build talent pipelines using GitHub, LinkedIn, and developer communities.",
-      "Partner with hiring managers across 3 continents."
-    ],
-    "requirements": [
-      "3+ years technical recruiting experience in tech consulting or scaleups.",
-      "Familiarity with EU Blue Card, UK Skilled Worker, and German immigration processes.",
-      "Data-driven sourcing methodologies.",
-      "Fluent in English; German or French is an asset."
-    ],
-    "benefits": [
-      "Competitive base + uncapped quarterly performance incentives",
-      "Deutschlandticket public transport fully paid",
-      "Flexible 3 days work-from-home policy",
-      "30 days annual leave"
-    ]
-  },
-  {
-    "id": 5,
-    "title": "Junior Front-End Developer (React / Next.js)",
-    "company": "Krypton Labs",
-    "initials": "KL",
-    "logo": "orange",
-    "department": "Web Applications",
-    "location": "Toronto, Canada / Remote",
-    "type": "Full-time",
-    "workplace": "Remote",
-    "experience": "Entry level",
-    "posted": "Posted 20 Oct 2026",
-    "salaryMin": 65000,
-    "salaryMax": 80000,
-    "currency": "$",
-    "salaryPeriod": "yr",
-    "visaSponsored": false,
-    "featured": false,
-    "applyUrl": "https://kryptonlabs.ca/careers/junior-frontend",
-    "description": "An exceptional launchpad for an aspiring engineer. Collaborate with senior developers to ship clean, accessible web applications using React, TypeScript, and modern styling libraries.",
-    "responsibilities": [
-      "Build and maintain React components in a TypeScript codebase.",
-      "Collaborate with designers to implement pixel-perfect, accessible UIs.",
-      "Write unit and integration tests for all shipped features.",
-      "Participate in code reviews and learn from principal engineers."
-    ],
-    "requirements": [
-      "Demonstrated portfolio or personal projects showcasing React & TypeScript.",
-      "Solid understanding of HTML semantics, CSS flexbox/grid, and web performance.",
-      "Git version control hygiene and collaborative code review practices.",
-      "Strong hunger to learn and receive constructive senior code mentorship."
-    ],
-    "benefits": [
-      "1-on-1 mentorship from principal engineers",
-      "Annual hardware grant ($2,000)",
-      "100% remote within North American timezones",
-      "Paid conference attendance budget"
-    ]
-  },
-  {
-    "id": 6,
-    "title": "Global Growth Marketing Lead",
-    "company": "Veloce Mobility",
-    "initials": "VM",
-    "logo": "pink",
-    "department": "Commercial Growth",
-    "location": "Amsterdam, Netherlands / Hybrid",
-    "type": "Full-time",
-    "workplace": "Hybrid",
-    "experience": "Experienced",
-    "posted": "Posted 15 Oct 2026",
-    "salaryMin": 92000,
-    "salaryMax": 115000,
-    "currency": "€",
-    "salaryPeriod": "yr",
-    "visaSponsored": true,
-    "featured": false,
-    "applyUrl": "https://velocemobility.com/careers/growth-lead",
-    "description": "Direct a multi-market customer acquisition engine across Europe and North America, overseeing performance media, localisation, SEO content hubs, and conversion rate optimisation.",
-    "responsibilities": [
-      "Own paid acquisition across Google, Meta, and programmatic channels.",
-      "Manage SEO content hubs and localisation for 6 European markets.",
-      "Lead a team of 5 growth marketers and agency partners.",
-      "Report on CPA, LTV, and ROAS to the C-suite weekly."
-    ],
-    "requirements": [
-      "5+ years leading digital acquisition in B2C or high-velocity B2B SaaS.",
-      "Proven track record managing paid budgets exceeding €250k/month.",
-      "Deep fluency with Google Analytics 4, Mixpanel, and programmatic bidding.",
-      "Experience managing distributed agency partners and creative teams."
-    ],
-    "benefits": [
-      "Electric car lease program or bike subsidy",
-      "Free daily catered lunches at the Amsterdam canal office",
-      "Annual equity grant and performance bonus",
-      "Unlimited book purchasing program"
-    ]
-  },
-  {
-    "id": 7,
-    "title": "Cybersecurity Analyst & Threat Hunter",
-    "company": "Apex Sentinel Security",
-    "initials": "AS",
-    "logo": "dark",
-    "department": "Security Operations",
-    "location": "Dubai, UAE",
+    "department": "Digital Transformation",
+    "region": "Rwanda",
+    "location": "Kigali, Rwanda",
     "type": "Full-time",
     "workplace": "On-site",
     "experience": "Intermediate",
-    "posted": "Posted 14 Oct 2026",
-    "salaryMin": 78000,
-    "salaryMax": 98000,
-    "currency": "$",
-    "salaryPeriod": "yr",
-    "visaSponsored": true,
-    "featured": false,
-    "applyUrl": "https://apexsentinel.ae/careers/threat-hunter",
-    "description": "Monitor enterprise threat surfaces, perform adversary hunt cycles, investigate SIEM telemetry alerts, and lead root-cause forensics for regional financial institutions.",
+    "posted": "Posted 20 Nov 2026",
+    "salaryMin": 800000,
+    "salaryMax": 1200000,
+    "currency": "RWF",
+    "salaryPeriod": "mo",
+    "visaSponsored": false,
+    "featured": true,
+    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20ICT%20Officer%20at%20RDB",
+    "description": "Support the digital transformation agenda of Rwanda Development Board by managing ICT systems, networks, and enterprise software used across all RDB departments.",
     "responsibilities": [
-      "Monitor and triage SIEM alerts across enterprise environments.",
-      "Conduct proactive adversary hunt cycles using MITRE ATT&CK.",
-      "Lead root-cause forensics for security incidents.",
-      "Produce clear incident reports for executive stakeholders."
+      "Maintain and support ICT infrastructure including servers, networks, and workstations.",
+      "Provide first- and second-level technical support to staff across departments.",
+      "Assist with implementation of new software systems and digital tools.",
+      "Ensure data security, backup procedures, and system documentation are up to date."
     ],
     "requirements": [
-      "3+ years active SOC analysis or digital forensics incident response.",
-      "Certifications such as CISSP, OSCP, or CySA+ strongly preferred.",
-      "Proficiency in Splunk / Sentinel query languages and memory forensics.",
-      "Understanding of MITRE ATT&CK framework mapping."
+      "Bachelor's degree in Computer Science, IT, or related field.",
+      "2+ years of experience in ICT support or systems administration.",
+      "Knowledge of networking, Windows Server, and enterprise software.",
+      "Strong communication skills in English and Kinyarwanda."
     ],
     "benefits": [
-      "0% personal income tax jurisdiction (UAE)",
-      "Housing allowance and annual flight ticket vouchers",
-      "Full family medical coverage",
-      "State-of-the-art SOC operations centre"
+      "Government health insurance coverage",
+      "Pension contributions (RSSB)",
+      "Professional development training",
+      "Transport allowance"
     ]
   },
+
+  {
+    "id": 2,
+    "title": "Finance Officer",
+    "company": "Imbuto Foundation",
+    "initials": "IF",
+    "logo": "green",
+    "department": "Finance & Administration",
+    "region": "Rwanda",
+    "location": "Kigali, Rwanda",
+    "type": "Full-time",
+    "workplace": "On-site",
+    "experience": "Intermediate",
+    "posted": "Posted 19 Nov 2026",
+    "salaryMin": 700000,
+    "salaryMax": 1000000,
+    "currency": "RWF",
+    "salaryPeriod": "mo",
+    "visaSponsored": false,
+    "featured": false,
+    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20Finance%20Officer%20at%20Imbuto",
+    "description": "Manage day-to-day financial operations including budgeting, accounting, and donor reporting for a leading Rwandan foundation focused on youth and women empowerment.",
+    "responsibilities": [
+      "Prepare monthly financial reports and donor accountability statements.",
+      "Process payments, invoices, and petty cash management.",
+      "Support annual audit preparation and work with external auditors.",
+      "Monitor project budgets and flag variances to management."
+    ],
+    "requirements": [
+      "Bachelor's degree in Accounting, Finance, or Business Administration.",
+      "CPA or ACCA qualification (or in progress) is an advantage.",
+      "Minimum 2 years of experience in finance or accounting.",
+      "Proficiency in accounting software (QuickBooks, Sage, or similar)."
+    ],
+    "benefits": [
+      "Medical insurance",
+      "RSSB pension contributions",
+      "Annual performance bonus",
+      "Flexible working hours"
+    ]
+  },
+
+  {
+    "id": 3,
+    "title": "Agricultural Extension Officer",
+    "company": "Rwanda Agriculture & Animal Resources Development Board (RAB)",
+    "initials": "RA",
+    "logo": "green",
+    "department": "Crop Production",
+    "region": "Rwanda",
+    "location": "Musanze, Northern Province, Rwanda",
+    "type": "Full-time",
+    "workplace": "On-site",
+    "experience": "Entry level",
+    "posted": "Posted 18 Nov 2026",
+    "salaryMin": 500000,
+    "salaryMax": 750000,
+    "currency": "RWF",
+    "salaryPeriod": "mo",
+    "visaSponsored": false,
+    "featured": false,
+    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20Agricultural%20Extension%20Officer%20RAB",
+    "description": "Provide technical advisory services to smallholder farmers in the Northern Province, promoting modern farming techniques, improved seeds, and sustainable land management.",
+    "responsibilities": [
+      "Conduct farm visits and provide hands-on technical training to farmers.",
+      "Promote adoption of improved crop varieties and farming inputs.",
+      "Collect and report field data on crop production and farmer adoption rates.",
+      "Coordinate with local authorities and cooperatives on agricultural programs."
+    ],
+    "requirements": [
+      "Bachelor's degree in Agriculture, Agronomy, or related field.",
+      "Ability to communicate fluently in Kinyarwanda.",
+      "Willingness to work in rural field environments.",
+      "Valid motorcycle driving licence is an advantage."
+    ],
+    "benefits": [
+      "Government health insurance",
+      "RSSB pension",
+      "Field allowance and transport",
+      "Housing support in assigned district"
+    ]
+  },
+
+  {
+    "id": 4,
+    "title": "Sales Representative – Mobile Money",
+    "company": "MTN Rwanda",
+    "initials": "MT",
+    "logo": "orange",
+    "department": "Mobile Financial Services",
+    "region": "Rwanda",
+    "location": "Kigali, Rwanda",
+    "type": "Full-time",
+    "workplace": "On-site",
+    "experience": "Entry level",
+    "posted": "Posted 17 Nov 2026",
+    "salaryMin": 400000,
+    "salaryMax": 600000,
+    "currency": "RWF",
+    "salaryPeriod": "mo",
+    "visaSponsored": false,
+    "featured": false,
+    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20MTN%20Rwanda%20Sales%20Representative",
+    "description": "Drive Mobile Money merchant and agent acquisition across assigned Kigali sectors, promoting MTN MoMo products including payments, savings, and lending services.",
+    "responsibilities": [
+      "Recruit and onboard new MoMo agents and merchants in assigned territory.",
+      "Provide product training and ongoing support to active agents.",
+      "Meet monthly acquisition and transaction volume targets.",
+      "Report daily sales activities and market feedback to the team leader."
+    ],
+    "requirements": [
+      "A-Level certificate or Bachelor's degree in any field.",
+      "Strong interpersonal and persuasion skills.",
+      "Prior sales or customer service experience is an advantage.",
+      "Good knowledge of Kigali sectors and local communities."
+    ],
+    "benefits": [
+      "Base salary + commission on targets",
+      "Airtime allowance",
+      "Medical insurance",
+      "Career growth opportunities within MTN"
+    ]
+  },
+
+  {
+    "id": 5,
+    "title": "Project Coordinator – Youth Employment",
+    "company": "GIZ Rwanda",
+    "initials": "GZ",
+    "logo": "blue",
+    "department": "Employment & Skills",
+    "region": "Rwanda",
+    "location": "Kigali, Rwanda",
+    "type": "Contract",
+    "workplace": "Hybrid",
+    "experience": "Intermediate",
+    "posted": "Posted 16 Nov 2026",
+    "salaryMin": 1200000,
+    "salaryMax": 1800000,
+    "currency": "RWF",
+    "salaryPeriod": "mo",
+    "visaSponsored": false,
+    "featured": true,
+    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20GIZ%20Project%20Coordinator",
+    "description": "Coordinate implementation of a GIZ-funded youth employment project in Rwanda, working with TVET institutions, private sector partners, and government agencies to connect young people with dignified work.",
+    "responsibilities": [
+      "Coordinate project activities across implementing partners and stakeholders.",
+      "Prepare progress reports, work plans, and donor documentation.",
+      "Facilitate workshops, training events, and stakeholder meetings.",
+      "Monitor indicators and collect data for project evaluation."
+    ],
+    "requirements": [
+      "Bachelor's degree in Social Sciences, Development Studies, or related field.",
+      "3+ years of project coordination experience, preferably in development sector.",
+      "Strong report writing and communication skills in English.",
+      "Experience working with youth, TVET, or employment programmes is a plus."
+    ],
+    "benefits": [
+      "Competitive GIZ salary scale",
+      "Medical insurance for employee and family",
+      "Annual leave of 21 working days",
+      "Professional development support"
+    ]
+  },
+
+  {
+    "id": 6,
+    "title": "Nurse – General Ward",
+    "company": "King Faisal Hospital Rwanda",
+    "initials": "KF",
+    "logo": "pink",
+    "department": "Clinical Services",
+    "region": "Rwanda",
+    "location": "Kigali, Rwanda",
+    "type": "Full-time",
+    "workplace": "On-site",
+    "experience": "Entry level",
+    "posted": "Posted 15 Nov 2026",
+    "salaryMin": 600000,
+    "salaryMax": 900000,
+    "currency": "RWF",
+    "salaryPeriod": "mo",
+    "visaSponsored": false,
+    "featured": false,
+    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20Nurse%20King%20Faisal%20Hospital",
+    "description": "Provide high-quality bedside nursing care to patients in the general ward, working as part of a multidisciplinary clinical team at Rwanda's leading referral hospital.",
+    "responsibilities": [
+      "Assess, plan, implement and evaluate nursing care for patients.",
+      "Administer medications and monitor patient progress.",
+      "Maintain accurate patient records and clinical documentation.",
+      "Coordinate with doctors, physiotherapists, and other clinical staff."
+    ],
+    "requirements": [
+      "Bachelor's or Advanced Diploma in Nursing from a recognised institution.",
+      "Valid registration with the Rwanda Allied Health Professions Council (RPHC).",
+      "Minimum 1 year of clinical nursing experience.",
+      "Strong commitment to patient-centred care."
+    ],
+    "benefits": [
+      "Competitive salary above public sector scale",
+      "Medical insurance",
+      "Continuing professional development",
+      "Uniform and meal allowance"
+    ]
+  },
+
+  {
+    "id": 7,
+    "title": "Secondary School Teacher – Mathematics",
+    "company": "Green Hills Academy",
+    "initials": "GH",
+    "logo": "dark",
+    "department": "Academic",
+    "region": "Rwanda",
+    "location": "Kigali, Rwanda",
+    "type": "Full-time",
+    "workplace": "On-site",
+    "experience": "Entry level",
+    "posted": "Posted 14 Nov 2026",
+    "salaryMin": 500000,
+    "salaryMax": 800000,
+    "currency": "RWF",
+    "salaryPeriod": "mo",
+    "visaSponsored": false,
+    "featured": false,
+    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20Maths%20Teacher%20Green%20Hills",
+    "description": "Teach Mathematics to secondary school students (S1–S6) at one of Kigali's leading private schools, following the Rwanda National Curriculum and Cambridge International framework.",
+    "responsibilities": [
+      "Plan and deliver engaging Mathematics lessons for S1–S6 classes.",
+      "Prepare and mark assessments, assignments, and national exam practice papers.",
+      "Track student progress and communicate with parents on academic performance.",
+      "Participate in school activities, meetings, and professional development."
+    ],
+    "requirements": [
+      "Bachelor's degree in Mathematics, Education, or Mathematics with Education.",
+      "Teaching licence from Rwanda Education Board (REB) or willingness to obtain.",
+      "Strong subject knowledge up to A-level and Cambridge IGCSE.",
+      "Passionate about student success and inclusive teaching."
+    ],
+    "benefits": [
+      "Competitive private school salary",
+      "Medical insurance",
+      "School fee discount for teachers' children",
+      "Annual training and CPD opportunities"
+    ]
+  },
+
+  // ── REMOTE / INTERNATIONAL JOBS ──────────────────────────────────────────
+
   {
     "id": 8,
-    "title": "Cloud DevOps Engineering Intern",
-    "company": "Meridian Data Systems",
-    "initials": "MD",
+    "title": "Remote Data Entry Specialist",
+    "company": "Appen",
+    "initials": "AP",
     "logo": "blue",
-    "department": "Infrastructure",
-    "location": "Boston, MA, USA / Remote",
-    "type": "Internship",
+    "department": "AI Data Operations",
+    "region": "Remote/International",
+    "location": "Remote · Africa Eligible",
+    "type": "Freelance",
     "workplace": "Remote",
     "experience": "Entry level",
-    "posted": "Posted 20 Oct 2026",
-    "salaryMin": 38,
-    "salaryMax": 48,
+    "posted": "Posted 21 Nov 2026",
+    "salaryMin": 14,
+    "salaryMax": 25,
+    "currency": "$",
+    "salaryPeriod": "hr",
+    "visaSponsored": false,
+    "featured": true,
+    "applyUrl": "https://appen.com/",
+    "description": "Complete flexible data entry, categorisation, and AI training tasks from anywhere in the world. Projects include text annotation, image labelling, and search evaluation.",
+    "responsibilities": [
+      "Complete assigned data tasks accurately within project guidelines.",
+      "Label, categorise, and annotate text, images, or audio data.",
+      "Meet daily or weekly task quotas as defined per project.",
+      "Report issues with task guidelines to the project team."
+    ],
+    "requirements": [
+      "Reliable internet connection and a personal computer.",
+      "Good command of English (written).",
+      "Attention to detail and ability to follow instructions precisely.",
+      "No prior experience required — training provided."
+    ],
+    "benefits": [
+      "Work from anywhere, any time",
+      "Flexible hours — work as much or as little as you like",
+      "Payment via PayPal or bank transfer",
+      "Access to multiple concurrent projects"
+    ]
+  },
+
+  {
+    "id": 9,
+    "title": "Virtual Assistant (Remote)",
+    "company": "Time Etc",
+    "initials": "TE",
+    "logo": "green",
+    "department": "Executive Support",
+    "region": "Remote/International",
+    "location": "Remote · Worldwide",
+    "type": "Part-time",
+    "workplace": "Remote",
+    "experience": "Entry level",
+    "posted": "Posted 20 Nov 2026",
+    "salaryMin": 18,
+    "salaryMax": 30,
     "currency": "$",
     "salaryPeriod": "hr",
     "visaSponsored": false,
     "featured": false,
-    "applyUrl": "https://meridiandata.com/internships/devops-2026",
-    "description": "A 6-month hands-on paid internship working with Terraform, AWS, Docker container registries, and GitHub Actions CI/CD workflows under senior mentorship.",
+    "applyUrl": "https://web.timeetc.com/",
+    "description": "Provide remote administrative support to busy executives and entrepreneurs — managing emails, calendars, travel booking, research tasks, and document preparation.",
     "responsibilities": [
-      "Write and maintain Terraform infrastructure-as-code modules.",
-      "Manage Docker container registries and CI/CD pipelines.",
-      "Assist with AWS resource monitoring and cost optimisation.",
-      "Document runbooks and infrastructure changes."
+      "Manage and organise client email inboxes and calendar appointments.",
+      "Conduct research and compile briefing documents.",
+      "Book travel, meetings, and handle scheduling conflicts.",
+      "Prepare reports, presentations, and formatted documents."
     ],
     "requirements": [
-      "Current student or recent graduate in Computer Science or related STEM field.",
-      "Basic familiarity with Linux command line and Git.",
-      "Foundational understanding of cloud fundamentals (AWS/GCP/Azure).",
-      "Curiosity for infrastructure-as-code and automation."
+      "Excellent written and spoken English.",
+      "Strong organisational skills and attention to detail.",
+      "Proficiency in Google Workspace (Gmail, Docs, Sheets, Calendar).",
+      "Reliable internet connection and availability during agreed hours."
     ],
     "benefits": [
-      "Competitive hourly pay ($42/hr average)",
-      "Direct pathway to full-time junior engineer offer",
-      "Company laptop provided",
-      "Weekly engineering brown-bag workshops"
+      "Fully remote — work from home",
+      "Consistent client relationships (no one-off gigs)",
+      "Weekly pay via direct bank transfer",
+      "Flexible part-time schedule"
     ]
   },
+
   {
-    "id": 9,
-    "title": "Senior Blockchain Protocol Architect",
-    "company": "Solstice Cryptographic Labs",
-    "initials": "SC",
+    "id": 10,
+    "title": "AI Content Reviewer & Annotator",
+    "company": "Scale AI",
+    "initials": "SA",
     "logo": "purple",
-    "department": "Core Research",
-    "location": "Zug, Switzerland / Remote",
+    "department": "RLHF & Data Quality",
+    "region": "Remote/International",
+    "location": "Remote · Global",
+    "type": "Freelance",
+    "workplace": "Remote",
+    "experience": "Entry level",
+    "posted": "Posted 21 Nov 2026",
+    "salaryMin": 20,
+    "salaryMax": 45,
+    "currency": "$",
+    "salaryPeriod": "hr",
+    "visaSponsored": false,
+    "featured": true,
+    "applyUrl": "https://scale.com/jobs",
+    "description": "Review and rank AI-generated responses, write high-quality prompts, and provide structured feedback to improve large language models at one of the world's leading AI data companies.",
+    "responsibilities": [
+      "Evaluate and rank AI responses based on accuracy, helpfulness, and safety.",
+      "Write creative and technical prompts for AI training datasets.",
+      "Provide written rationales explaining your preference rankings.",
+      "Follow detailed annotation guidelines with high consistency and quality."
+    ],
+    "requirements": [
+      "Strong English writing ability (C1 or higher).",
+      "Logical thinking and ability to evaluate nuanced text carefully.",
+      "Background in STEM, writing, law, medicine, or coding is a strong advantage.",
+      "Reliable computer and internet access."
+    ],
+    "benefits": [
+      "High pay rates for specialised domains (coding, medicine, law)",
+      "Flexible hours — log on whenever you want",
+      "Payment via PayPal or Payoneer",
+      "Work on cutting-edge AI systems"
+    ]
+  },
+
+  {
+    "id": 11,
+    "title": "Freelance Graphic Designer",
+    "company": "99designs by Vista",
+    "initials": "9D",
+    "logo": "pink",
+    "department": "Creative Services",
+    "region": "Remote/International",
+    "location": "Remote · Worldwide",
+    "type": "Freelance",
+    "workplace": "Remote",
+    "experience": "Intermediate",
+    "posted": "Posted 19 Nov 2026",
+    "salaryMin": 25,
+    "salaryMax": 85,
+    "currency": "$",
+    "salaryPeriod": "hr",
+    "visaSponsored": false,
+    "featured": false,
+    "applyUrl": "https://99designs.com/designers",
+    "description": "Join 99designs and compete for or win direct client projects in logo design, branding, web design, packaging, and illustration — working entirely on your own schedule.",
+    "responsibilities": [
+      "Submit design entries to client contests or accept direct project invitations.",
+      "Communicate with clients to understand brand vision and requirements.",
+      "Deliver final files in required formats (AI, PDF, PNG, etc.).",
+      "Revise designs based on client feedback until satisfaction."
+    ],
+    "requirements": [
+      "Strong portfolio demonstrating graphic design work.",
+      "Proficiency in Adobe Illustrator, Photoshop, or Figma.",
+      "Good English communication for client collaboration.",
+      "Self-motivated with the ability to meet project deadlines."
+    ],
+    "benefits": [
+      "Set your own rates and working hours",
+      "Global client base across 90+ countries",
+      "Secure payment via the 99designs platform",
+      "Build a verifiable international portfolio"
+    ]
+  },
+
+  {
+    "id": 12,
+    "title": "Online English Tutor",
+    "company": "Preply",
+    "initials": "PR",
+    "logo": "orange",
+    "department": "Education",
+    "region": "Remote/International",
+    "location": "Remote · Worldwide",
+    "type": "Freelance",
+    "workplace": "Remote",
+    "experience": "Entry level",
+    "posted": "Posted 18 Nov 2026",
+    "salaryMin": 15,
+    "salaryMax": 40,
+    "currency": "$",
+    "salaryPeriod": "hr",
+    "visaSponsored": false,
+    "featured": false,
+    "applyUrl": "https://preply.com/en/teach",
+    "description": "Teach English online to students from around the world on the Preply platform — set your own availability, choose your rates, and build a stable base of recurring students.",
+    "responsibilities": [
+      "Conduct 1-on-1 or group English lessons via video call.",
+      "Prepare personalised lesson plans based on student goals.",
+      "Track student progress and provide constructive feedback.",
+      "Respond to student messages and booking requests promptly."
+    ],
+    "requirements": [
+      "Fluent English speaker (native or near-native).",
+      "TEFL/TESOL certificate is a strong advantage but not required.",
+      "Reliable internet and a quiet, professional environment for lessons.",
+      "Patient, encouraging teaching style."
+    ],
+    "benefits": [
+      "Set your own hourly rate",
+      "Flexible schedule — teach when you want",
+      "Payment via Payoneer, PayPal, or bank transfer",
+      "Free tutor profile and student matching"
+    ]
+  },
+
+  {
+    "id": 13,
+    "title": "Remote Customer Support Specialist",
+    "company": "Shopify",
+    "initials": "SF",
+    "logo": "green",
+    "department": "Merchant Success",
+    "region": "Remote/International",
+    "location": "Remote · Africa & Global Eligible",
     "type": "Full-time",
     "workplace": "Remote",
-    "experience": "Experienced",
-    "posted": "Posted 21 Oct 2026",
-    "salaryMin": 140000,
-    "salaryMax": 180000,
+    "experience": "Entry level",
+    "posted": "Posted 17 Nov 2026",
+    "salaryMin": 40000,
+    "salaryMax": 55000,
     "currency": "$",
     "salaryPeriod": "yr",
     "visaSponsored": false,
     "featured": false,
-    "applyUrl": "https://solsticelabs.org/careers/zk-protocol",
-    "description": "Architect next-generation zero-knowledge rollup infrastructure, formalising consensus state transitions and verifying cryptographic proofs at scale.",
+    "applyUrl": "https://www.shopify.com/careers",
+    "description": "Help Shopify merchants grow their businesses by providing expert support via chat, email, and voice — troubleshooting technical issues, answering billing questions, and guiding store setup.",
     "responsibilities": [
-      "Design and implement ZK-rollup consensus state transitions.",
-      "Verify cryptographic proofs and polynomial commitment schemes.",
-      "Collaborate with research scientists on zero-knowledge circuit design.",
-      "Write production Rust code for the core protocol layer."
+      "Respond to merchant inquiries via live chat and email in a timely manner.",
+      "Troubleshoot Shopify store setup, payment, and app integration issues.",
+      "Escalate complex technical issues to specialist teams with clear documentation.",
+      "Maintain high customer satisfaction scores (CSAT) and first-contact resolution rates."
     ],
     "requirements": [
-      "Deep knowledge of ZK-SNARKs/STARKs and polynomial commitments.",
-      "5+ years writing production Rust or C++.",
-      "Solid mathematical foundation in abstract algebra and elliptic curve cryptography."
+      "Excellent written and verbal English communication skills.",
+      "Strong empathy and problem-solving ability.",
+      "Basic understanding of e-commerce concepts is helpful.",
+      "Reliable high-speed internet and a quiet home workspace."
     ],
     "benefits": [
-      "Token allocation package",
-      "Full remote autonomy across any global timezone",
-      "Annual retreat in the Swiss Alps",
-      "Top-tier hardware of your choice"
+      "Fully remote — work from home",
+      "Competitive salary in USD",
+      "Health and wellness benefits",
+      "Paid time off and parental leave"
     ]
   },
+
   {
-    "id": 10,
-    "title": "International Content Strategist",
-    "company": "Horizon Media Group",
-    "initials": "HM",
-    "logo": "green",
-    "department": "Editorial",
-    "location": "Dublin, Ireland",
-    "type": "Contract",
-    "workplace": "Hybrid",
+    "id": 14,
+    "title": "Freelance Social Media Manager",
+    "company": "Fiverr Pro",
+    "initials": "FP",
+    "logo": "dark",
+    "department": "Digital Marketing",
+    "region": "Remote/International",
+    "location": "Remote · Worldwide",
+    "type": "Freelance",
+    "workplace": "Remote",
     "experience": "Intermediate",
-    "posted": "Posted 21 Oct 2026",
-    "salaryMin": 55000,
-    "salaryMax": 70000,
-    "currency": "€",
-    "salaryPeriod": "yr",
-    "visaSponsored": true,
+    "posted": "Posted 16 Nov 2026",
+    "salaryMin": 20,
+    "salaryMax": 60,
+    "currency": "$",
+    "salaryPeriod": "hr",
+    "visaSponsored": false,
     "featured": false,
-    "applyUrl": "https://horizonmedia.ie/careers/content-strategist",
-    "description": "Manage cross-border editorial workflows, localised brand narratives, and cultural adaptations for leading consumer technology publications in UK and European markets.",
+    "applyUrl": "https://pro.fiverr.com/",
+    "description": "Create and manage social media content, grow follower bases, and run paid ad campaigns for international clients across Instagram, TikTok, LinkedIn, and Facebook.",
     "responsibilities": [
-      "Manage cross-border editorial workflows across 4 regional teams.",
-      "Oversee localisation pipelines for UK and European market content.",
-      "Conduct SEO audits and implement structured content strategies.",
-      "Brief and edit freelance writers to brand and style standards."
+      "Develop and schedule engaging content calendars for client social channels.",
+      "Design graphics and write captions aligned with brand voice.",
+      "Monitor analytics and produce monthly performance reports.",
+      "Run and optimise paid social ad campaigns within client budgets."
     ],
     "requirements": [
-      "4+ years content strategy or editorial management.",
-      "Demonstrated experience handling multi-language translation pipelines.",
-      "SEO audit tools mastery (Ahrefs, Semrush, Screaming Frog)."
+      "Proven track record managing social media accounts with growth results.",
+      "Proficiency in Canva, Adobe Express, or similar design tools.",
+      "Knowledge of Meta Ads Manager, TikTok Ads, or LinkedIn Campaign Manager.",
+      "Strong English writing and creative content skills."
     ],
     "benefits": [
-      "Flexible 4-day work week trial",
-      "Health & dental package",
-      "Dublin tech quarter office space",
-      "Annual transport allowance"
+      "Set your own project rates",
+      "Work with international brands",
+      "Secure payment through Fiverr escrow",
+      "Build a global client portfolio"
     ]
   }
+
 ];

@@ -3,142 +3,682 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover job opportunities, remote work, internships, and career resources with NS Job Link.">
+  <meta name="description" content="NS Job Link — your global career platform. Discover remote jobs, build your CV, practice mock interviews, and grow your skills.">
   <title>NS Job Link — Connect. Work. Grow.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="jobs.js" defer></script>
-  <script src="script.js" defer></script>
+  <style>
+    /* ── Reset & base ─────────────────────────────────────────────────── */
+    :root{
+      --navy:#10233f;--blue:#315de8;--blue-dark:#2349c8;
+      --green:#23a879;--orange:#f4a34b;--gold:#f5b800;
+      --ink:#18253b;--muted:#68768b;--line:#e6ebf2;--surface:#f7f9fc;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{font-family:"DM Sans",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    button,a,select{-webkit-tap-highlight-color:transparent}
+    img{display:block;max-width:100%}
+    .container{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+
+    /* ── Announcement bar ─────────────────────────────────────────────── */
+    .announcement{background:var(--navy);color:#eaf1ff;font-size:12px}
+    .announcement-inner{display:flex;align-items:center;gap:9px;min-height:36px}
+    .announcement p{margin:0}
+    .announcement-dot{display:inline-block;width:7px;height:7px;background:#56e1ae;border-radius:50%;box-shadow:0 0 0 4px #56e1ae20;flex-shrink:0}
+    .announcement a{margin-left:auto;color:#fff;font-weight:700;white-space:nowrap}
+
+    /* ── Header & Nav ─────────────────────────────────────────────────── */
+    .site-header{height:82px;background:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);box-shadow:0 1px 8px rgba(16,35,63,.06)}
+    .nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+    .brand-logo{width:46px;height:46px;object-fit:contain;border-radius:10px;background:#fff;padding:2px}
+    .brand-copy{display:flex;flex-direction:column;line-height:1.25}
+    .brand-copy strong{font-family:Manrope,sans-serif;font-size:17px;letter-spacing:-.5px;color:var(--navy)}
+    .brand-copy strong b{color:var(--blue)}
+    .brand-copy small{font-size:10px;letter-spacing:1.4px;color:#7e8a9d;text-transform:uppercase;margin-top:3px}
+    .main-nav{display:flex;align-items:center;gap:4px}
+    .nav-link{font-size:13px;font-weight:600;color:#5f6c7f;padding:7px 11px;border-radius:8px;transition:color .15s,background .15s;white-space:nowrap}
+    .nav-link:hover{color:var(--blue);background:#f0f4ff}
+    .nav-link.active{color:var(--blue);background:#eef2ff}
+    .nav-cta{margin-left:8px;padding:9px 18px;border-radius:10px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;box-shadow:0 4px 14px #315de82c;white-space:nowrap;transition:background .15s,transform .15s}
+    .nav-cta:hover{background:var(--blue-dark);transform:translateY(-1px)}
+    .menu-toggle{display:none;border:0;background:transparent;padding:8px;cursor:pointer}
+    .menu-toggle span{display:block;width:22px;height:2px;background:var(--navy);margin:5px 0;border-radius:3px;transition:transform .2s,opacity .2s}
+
+    /* ── Buttons ──────────────────────────────────────────────────────── */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:14px 22px;font-weight:700;font-size:13px;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;text-decoration:none}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 18px #315de828}
+    .btn-primary:hover{background:var(--blue-dark);box-shadow:0 8px 22px #315de83a}
+    .btn-outline{background:transparent;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+    .btn-outline:hover{background:#eef2ff}
+    .btn-white{background:#fff;color:var(--navy);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+    .btn-white:hover{background:#f7f9fc}
+    .btn-sm{padding:10px 16px;font-size:12px}
+
+    /* ── Hero ─────────────────────────────────────────────────────────── */
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d1f3c 0%,#1a3561 55%,#0f2d4a 100%);padding:88px 0 80px;color:#fff}
+    .hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;position:relative;z-index:1}
+    .hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:1px;color:#a5c8ff;margin-bottom:22px}
+    .hero-badge span{color:#56e1ae}
+    h1{font-family:Manrope,sans-serif;font-size:clamp(38px,4.5vw,62px);font-weight:800;line-height:1.1;letter-spacing:-1.5px;color:#fff;margin-bottom:20px}
+    h1 em{font-style:normal;color:#56e1ae}
+    .hero-desc{font-size:16px;color:#b8cce0;line-height:1.8;max-width:480px;margin-bottom:34px}
+    .hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;padding-top:36px;border-top:1px solid rgba(255,255,255,.12)}
+    .hero-stat strong{display:block;font-family:Manrope,sans-serif;font-size:28px;font-weight:800;color:#fff}
+    .hero-stat span{font-size:11px;color:#7a9cc0;letter-spacing:.5px}
+
+    /* Hero visual card */
+    .hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+    .hero-card{background:rgba(255,255,255,.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px;width:100%;max-width:400px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+    .hero-card-title{font-family:Manrope,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#7a9cc0;text-transform:uppercase;margin-bottom:18px}
+    .feat-job{display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:10px;cursor:pointer;transition:background .2s}
+    .feat-job:hover{background:rgba(255,255,255,.12)}
+    .feat-job:last-child{margin-bottom:0}
+    .feat-logo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:Manrope,sans-serif;font-size:13px;font-weight:800;flex-shrink:0}
+    .feat-info{flex:1;min-width:0}
+    .feat-info strong{display:block;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .feat-info span{font-size:11px;color:#7a9cc0}
+    .feat-salary{font-size:11px;font-weight:700;color:#56e1ae;white-space:nowrap}
+    .feat-visa{display:inline-block;background:rgba(86,225,174,.15);color:#56e1ae;border:1px solid rgba(86,225,174,.3);border-radius:5px;padding:2px 7px;font-size:9px;font-weight:700;margin-top:3px}
+    .hero-card-cta{margin-top:18px;text-align:center}
+    .hero-card-cta a{display:block;padding:12px;background:var(--blue);color:#fff;border-radius:10px;font-size:12px;font-weight:700;transition:background .15s}
+    .hero-card-cta a:hover{background:var(--blue-dark)}
+    .hero-floating{position:absolute;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 12px 32px rgba(0,0,0,.2);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--navy);white-space:nowrap}
+    .hero-floating-tl{top:-12px;left:-16px}
+    .hero-floating-br{bottom:-12px;right:-16px}
+    .hero-floating .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .dot-green{background:#23a879}
+    .dot-blue{background:#315de8}
+
+    /* ── Platform modules section ─────────────────────────────────────── */
+    .modules-section{padding:88px 0}
+    .section-label{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--blue);text-transform:uppercase;margin-bottom:10px}
+    h2{font-family:Manrope,sans-serif;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-1px;color:var(--navy);line-height:1.2}
+    h2 span{color:var(--blue)}
+    .modules-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
+    .module-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+    .module-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(16,35,63,.1);border-color:#c5d3ff}
+    .module-card.featured-module{border-color:#c5d3ff;background:linear-gradient(160deg,#f5f8ff 0%,#fff 100%)}
+    .module-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;flex-shrink:0}
+    .icon-blue{background:#e8eeff;color:var(--blue)}
+    .icon-green{background:#e0f7ed;color:#148b61}
+    .icon-orange{background:#fff0df;color:#c17c2c}
+    .icon-purple{background:#eee8ff;color:#7954d6}
+    .module-num{position:absolute;top:20px;right:20px;font-family:Manrope,sans-serif;font-size:28px;font-weight:800;color:#e8edf5;line-height:1}
+    .module-card h3{font-family:Manrope,sans-serif;font-size:17px;font-weight:800;color:var(--navy);margin-bottom:10px;letter-spacing:-.3px}
+    .module-card p{font-size:12px;color:var(--muted);line-height:1.8;flex:1;margin-bottom:20px}
+    .module-link{font-size:12px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:5px;transition:gap .15s}
+    .module-link:hover{gap:9px}
+    .module-badge{position:absolute;top:16px;right:16px;background:var(--gold);color:#fff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:20px;letter-spacing:.5px}
+
+    /* ── How it works ─────────────────────────────────────────────────── */
+    .how-section{background:var(--surface);padding:88px 0}
+    .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+    .step-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 26px 24px;position:relative;overflow:hidden}
+    .step-num{position:absolute;right:22px;top:18px;font-family:Manrope,sans-serif;font-size:48px;font-weight:800;color:#f0f3f8;line-height:1}
+    .step-icon-wrap{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:22px}
+    .step-card h3{font-family:Manrope,sans-serif;font-size:19px;font-weight:800;color:var(--navy);margin-bottom:10px;letter-spacing:-.3px}
+    .step-card p{font-size:12px;color:var(--muted);line-height:1.9;margin-bottom:20px}
+    .step-foot{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);font-size:10px;color:#8a96a8;text-decoration:none;transition:color .15s}
+    .step-foot:hover{color:var(--blue)}
+    .step-foot b{color:var(--blue);font-size:15px}
+
+    /* ── Stats banner ─────────────────────────────────────────────────── */
+    .stats-section{background:linear-gradient(135deg,var(--navy) 0%,#1a3561 100%);padding:70px 0;color:#fff}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+    .stat-item strong{display:block;font-family:Manrope,sans-serif;font-size:38px;font-weight:800;color:#fff;margin-bottom:6px}
+    .stat-item span{font-size:12px;color:#7a9cc0;letter-spacing:.5px}
+    .stat-item small{display:block;font-size:10px;color:#56e1ae;font-weight:700;margin-top:4px}
+
+    /* ── Employer section ─────────────────────────────────────────────── */
+    .employer-section{padding:88px 0}
+    .employer-card{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:30px;min-height:340px;background:linear-gradient(118deg,#0d1f3c,#1a3561);border-radius:24px;padding:52px 60px;color:#fff}
+    .employer-orb{position:absolute;border:1px solid rgba(255,255,255,.08);border-radius:50%;pointer-events:none}
+    .orb-one{width:440px;height:440px;right:-120px;top:-220px}
+    .orb-two{width:350px;height:350px;right:70px;bottom:-245px;background:rgba(49,93,232,.1)}
+    .employer-copy{position:relative;z-index:2}
+    .employer-kicker{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#8cb1ff;text-transform:uppercase;margin-bottom:14px;display:block}
+    .employer-copy h2{font-size:clamp(28px,3vw,38px);line-height:1.2;margin:0 0 14px}
+    .employer-copy p{font-size:13px;line-height:1.9;color:#c1cee1;max-width:380px;margin-bottom:28px}
+    .employer-visual{position:relative;z-index:1;display:flex;justify-content:center;align-items:center}
+    .people-card{width:min(330px,100%);background:#fff;border-radius:18px;padding:22px;color:var(--navy);box-shadow:0 20px 50px rgba(7,21,43,.35);transform:rotate(2.5deg)}
+    .people-heading{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.3px;font-weight:800;color:#8490a2;margin-bottom:16px}
+    .people-avatars{display:flex;margin-bottom:16px}
+    .person{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:3px solid #fff;margin-left:-8px;font-size:12px;font-weight:800}
+    .person:first-child{margin-left:0}
+    .p1{background:#cfe1ff;color:#3459a6}.p2{background:#c9f0df;color:#207d5b}
+    .p3{background:#ffe0c2;color:#975e26}.p4{background:#eadfff;color:#7751b5}.p5{background:#e9edf4;color:#506079}
+    .people-card h3{font-family:Manrope,sans-serif;font-size:18px;line-height:1.35;letter-spacing:-.5px;margin-bottom:16px}
+    .people-bar{height:6px;display:flex;gap:4px;margin-bottom:10px}
+    .people-bar span{border-radius:4px;background:#e5ebf4;flex:1}
+    .people-bar span:nth-child(-n+3){background:#4e75eb}
+    .people-card>small{font-size:9px;color:#8995a6}
+
+    /* ── Newsletter / alert section ───────────────────────────────────── */
+    .alert-section{background:var(--surface);padding:80px 0}
+    .alert-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}
+    .alert-grid h2{margin-bottom:14px}
+    .alert-grid>div:first-child p{font-size:13px;color:var(--muted);line-height:1.9;max-width:400px}
+    .alert-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 10px 30px rgba(16,35,63,.06)}
+    .alert-icon{width:44px;height:44px;background:#e8eeff;color:var(--blue);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+    .alert-box h3{font-family:Manrope,sans-serif;font-size:18px;color:var(--navy);margin-bottom:8px;letter-spacing:-.3px}
+    .alert-box p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+    .alert-box a{font-size:12px;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:6px}
+    .alert-box small{display:block;font-size:10px;color:#a0a9b7;margin-top:14px}
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+    .site-footer{background:var(--navy);color:#8a9bb5;padding-top:56px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .footer-brand-logo{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;padding:2px}
+    .footer-brand-name strong{display:block;font-family:Manrope,sans-serif;font-size:16px;color:#fff;font-weight:800}
+    .footer-brand-name small{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#5a7090}
+    .footer-desc{font-size:12px;line-height:1.9;max-width:300px}
+    .footer-col h4{font-family:Manrope,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#fff;margin-bottom:16px}
+    .footer-col ul{list-style:none}
+    .footer-col ul li{margin-bottom:10px}
+    .footer-col ul li a{font-size:12px;color:#8a9bb5;transition:color .15s}
+    .footer-col ul li a:hover{color:#fff}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:11px;color:#5a7090;flex-wrap:wrap}
+    .footer-bottom-right{display:flex;gap:16px}
+    .footer-disclaimer{font-size:10px;color:#3d5069;padding-bottom:24px;line-height:1.7}
+
+    /* ── SR only ──────────────────────────────────────────────────────── */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* ── Responsive ───────────────────────────────────────────────────── */
+    @media(max-width:1024px){
+      .modules-grid{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+    }
+    @media(max-width:800px){
+      .hero-grid{grid-template-columns:1fr;gap:40px}
+      .hero-visual{order:-1}
+      .hero-card{max-width:100%}
+      .hero-floating{display:none}
+      .steps-grid{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .employer-card{grid-template-columns:1fr;padding:36px 28px;gap:28px}
+      .alert-grid{grid-template-columns:1fr;gap:28px}
+    }
+    @media(max-width:720px){
+      .container{width:calc(100% - 36px)}
+      .announcement-inner{font-size:10px}
+      .site-header{height:70px}
+      .main-nav{display:none;position:absolute;top:69px;left:0;right:0;background:#fff;padding:14px 20px 22px;border-bottom:1px solid var(--line);box-shadow:0 16px 24px rgba(16,35,63,.08);flex-direction:column;align-items:stretch;gap:2px;z-index:50}
+      .main-nav.open{display:flex}
+      .nav-link{padding:11px 12px;border-radius:8px}
+      .nav-cta{margin:10px 0 0;text-align:center;padding:12px}
+      .menu-toggle{display:block}
+      .hero{padding:60px 0 56px}
+      h1{font-size:36px}
+      .hero-stats{grid-template-columns:repeat(3,1fr);gap:12px}
+      .hero-stat strong{font-size:22px}
+      .modules-grid{grid-template-columns:1fr;gap:14px}
+      .steps-grid{grid-template-columns:1fr;gap:14px}
+      .stats-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+      .stat-item strong{font-size:28px}
+      .employer-card{padding:28px 22px}
+      .footer-grid{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+    }
+    @media(max-width:380px){
+      h1{font-size:30px}
+      .hero-actions{flex-direction:column;align-items:stretch}
+      .btn{justify-content:center}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
+
+  <!-- Announcement bar -->
   <div class="announcement">
     <div class="container announcement-inner">
       <span class="announcement-dot" aria-hidden="true"></span>
-      <p>Your next opportunity starts here.</p>
-      <a href="#jobs">Explore opportunities <span aria-hidden="true">→</span></a>
+      <p>🌍 International job opportunities, skill training &amp; career tools — all in one place.</p>
+      <a href="findjobs.html">Browse jobs →</a>
     </div>
   </div>
 
+  <!-- Header -->
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#" aria-label="NS Job Link home">
+      <a class="brand" href="index.html" aria-label="NS Job Link home">
         <img src="logo.png" alt="NS Job Link Logo" class="brand-logo">
-        <span class="brand-copy"><strong>NS <b>Job Link</b></strong><small>Connect. Work. Grow.</small></span>
+        <span class="brand-copy">
+          <strong>NS <b>Job Link</b></strong>
+          <small>Connect. Work. Grow.</small>
+        </span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation">
         <span></span><span></span><span></span>
       </button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a class="nav-link active" href="#">Home</a>
-        <a class="nav-link" href="#jobs">Find jobs</a>
+        <a class="nav-link active" href="index.html">Home</a>
         <a class="nav-link" href="skills.html">✦ Remote Skills</a>
         <a class="nav-link" href="resume.html">CV Builder</a>
         <a class="nav-link" href="interview.html">Mock Interviews</a>
-        <a class="nav-cta" href="#jobs">Explore jobs <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="findjobs.html">Find Jobs ↗</a>
       </nav>
     </div>
   </header>
 
   <main>
+
+    <!-- ── HERO ─────────────────────────────────────────────────────── -->
     <section class="hero">
-      <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
       <div class="container hero-grid">
+
+        <!-- Left: copy -->
         <div class="hero-content">
-          <div class="eyebrow"><span class="eyebrow-icon">✦</span> YOUR CAREER, YOUR NEXT CHAPTER</div>
-          <h1>Find work that<br><span>moves you forward.</span></h1>
-          <p class="hero-description">Discover job opportunities, remote roles, and internships from a growing world of possibilities. Your next step starts with one search.</p>
+          <div class="hero-badge">
+            <span>✦</span> RWANDA & REMOTE/INTERNATIONAL JOBS
+          </div>
+          <h1>Jobs in Rwanda<br>&amp; Remote Work<br><em>Worldwide.</em></h1>
+          <p class="hero-desc">NS Job Link connects you with local Rwanda opportunities and global remote/freelance jobs — all in one place. Find work that fits your life.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#jobs">Find your next job <span>→</span></a>
-            <a class="text-link" href="#how-it-works">How it works <span>↗</span></a>
+            <a class="btn btn-primary" href="findjobs.html">Find your next job →</a>
+            <a class="btn btn-outline" href="#how-it-works" style="color:#a5c8ff;border-color:rgba(165,200,255,.4)">How it works ↗</a>
           </div>
-          <div class="trust-row">
-            <div class="avatar-stack" aria-hidden="true"><span>J</span><span>A</span><span>M</span><span>+</span></div>
-            <p><strong>Built for ambitious people</strong><small>From your first job to your next big move</small></p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>14</strong>
+              <span>LIVE LISTINGS</span>
+            </div>
+            <div class="hero-stat">
+              <strong>🇷🇼 + 🌍</strong>
+              <span>RWANDA & REMOTE</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4</strong>
+              <span>CAREER TOOLS</span>
+            </div>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Illustration of a job search dashboard">
-          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-          <div class="floating-tag tag-top"><span class="tag-icon green">↗</span><span><b>New opportunities</b><small>Open doors every day</small></span></div>
-          <div class="dashboard-card">
-            <div class="dash-top"><div class="dash-brand"><span class="mini-mark">NS</span><span>WorkLink <small>CAREER SPACE</small></span></div><span class="dash-menu">•••</span></div>
-            <div class="dash-greeting"><span>YOUR NEXT CHAPTER</span><h3>Make your move.</h3><p>Good things happen when you start.</p></div>
-            <div class="dash-search"><span>⌕</span><span>Search jobs, skills...</span><span class="search-arrow">→</span></div>
-            <div class="dash-stats"><div><strong>Global</strong><small>opportunities</small></div><div><strong>Remote</strong><small>work options</small></div><div><strong>For you</strong><small>career growth</small></div></div>
-            <div class="dash-featured"><div class="featured-logo">✳</div><div><b>Find your next opportunity</b><small>Explore jobs that fit your goals</small></div><span>↗</span></div>
+
+        <!-- Right: featured jobs card -->
+        <div class="hero-visual">
+          <div class="hero-floating hero-floating-tl">
+            <span class="dot dot-green"></span> New roles added weekly
           </div>
-          <div class="floating-tag tag-bottom"><span class="tag-icon purple">✓</span><span><b>Take the next step</b><small>One application at a time</small></span></div>
-          <div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✧</div>
+          <div class="hero-card">
+            <div class="hero-card-title">Featured Opportunities</div>
+
+            <div class="feat-job" onclick="location.href='findjobs.html?region=Rwanda'">
+              <div class="feat-logo" style="background:#e8f5e9;color:#1b7a3e">RD</div>
+              <div class="feat-info">
+                <strong>ICT Officer</strong>
+                <span>🇷🇼 Rwanda Development Board · Kigali</span>
+              </div>
+              <span class="feat-salary">RWF 800k–1.2M</span>
+            </div>
+
+            <div class="feat-job" onclick="location.href='findjobs.html?region=Rwanda'">
+              <div class="feat-logo" style="background:#e8eeff;color:#315de8">GZ</div>
+              <div class="feat-info">
+                <strong>Project Coordinator – Youth</strong>
+                <span>🇷🇼 GIZ Rwanda · Kigali</span>
+              </div>
+              <span class="feat-salary">RWF 1.2M–1.8M</span>
+            </div>
+
+            <div class="feat-job" onclick="location.href='findjobs.html?region=Remote'">
+              <div class="feat-logo" style="background:#eee8ff;color:#7954d6">SA</div>
+              <div class="feat-info">
+                <strong>AI Content Reviewer</strong>
+                <span>🌍 Scale AI · Remote Global</span>
+              </div>
+              <span class="feat-salary">$20–$45/hr</span>
+            </div>
+
+            <div class="hero-card-cta">
+              <a href="findjobs.html">View all 14 open positions →</a>
+            </div>
+          </div>
+          <div class="hero-floating hero-floating-br">
+            <span class="dot dot-blue"></span> Apply directly to employers
+          </div>
         </div>
+
       </div>
-      <div class="container hero-bottom"><span>OPPORTUNITIES FOR EVERY AMBITION</span><div class="hero-categories"><button class="hero-cat-btn" data-filter-workplace="Remote">Remote work</button><button class="hero-cat-btn" data-filter-type="Full-time">Full-time roles</button><button class="hero-cat-btn" data-filter-type="Internship">Internships</button><button class="hero-cat-btn" data-filter-type="Freelance">Freelance projects</button></div></div>
     </section>
 
-    <section class="search-section" id="jobs">
+    <!-- ── PLATFORM MODULES ──────────────────────────────────────────── -->
+    <section class="modules-section" id="platform">
       <div class="container">
-        <div class="section-heading">
-          <div><span class="section-kicker">THE RIGHT OPPORTUNITY IS OUT THERE</span><h2>Find a role that fits <span>your life.</span></h2></div>
-          <p>Search by role, location, or work style. Start with the sample listings below and explore the experience.</p>
+        <div style="max-width:600px">
+          <div class="section-label">PLATFORM TOOLS</div>
+          <h2>Everything you need to <span>land your next role</span></h2>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px;line-height:1.9">Four integrated career tools — from skill-building to CV writing, interview prep, and global job search.</p>
         </div>
-        <form class="job-search" id="jobSearchForm">
-          <label class="search-field"><span class="field-icon" aria-hidden="true">⌕</span><span class="field-copy"><small>KEYWORDS</small><input id="keywordInput" type="search" placeholder="Job title, skill, or company" autocomplete="off"></span></label>
-          <span class="search-divider"></span>
-          <label class="search-field location-field"><span class="field-icon" aria-hidden="true">⌖</span><span class="field-copy"><small>LOCATION</small><input id="locationInput" type="search" placeholder="City or country" autocomplete="off"></span></label>
-          <button class="button button-primary search-submit" type="submit">Search jobs <span>→</span></button>
-        </form>
-        <div class="filter-row">
-          <div class="filter-label"><span>FILTER BY</span></div>
-          <label class="select-wrap"><span class="sr-only">Job type</span><select id="typeFilter"><option value="">All job types</option><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Contract">Contract</option><option value="Internship">Internship</option><option value="Freelance">Freelance</option></select><span>⌄</span></label>
-          <label class="select-wrap"><span class="sr-only">Workplace</span><select id="workplaceFilter"><option value="">All workplaces</option><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option><option value="On-site">On-site</option></select><span>⌄</span></label>
-          <label class="select-wrap"><span class="sr-only">Experience level</span><select id="experienceFilter"><option value="">All experience levels</option><option value="Entry level">Entry level</option><option value="Intermediate">Intermediate</option><option value="Experienced">Experienced</option></select><span>⌄</span></label>
-          <button class="reset-filters" id="resetFilters" type="button">Reset filters <span>↺</span></button>
-        </div>
+        <div class="modules-grid">
 
-        <div class="jobs-toolbar"><div><h3>Latest opportunities <span class="live-dot"></span></h3><p id="resultsSummary">Explore our sample job listings.</p></div><div class="toolbar-right"><label class="sort-label" for="sortSelect">Sort: <select id="sortSelect"><option value="newest">Newest · Featured first</option><option value="salaryHigh">Salary: High to Low</option><option value="salaryLow">Salary: Low to High</option></select></label><span class="demo-note"><span>ⓘ</span> Live listings</span></div></div>
-        <div class="job-grid" id="jobGrid" aria-live="polite"></div>
-        <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No jobs found</h3><p>Try a different keyword or remove one of your filters.</p><button class="button button-secondary" id="emptyReset" type="button">Clear filters</button></div>
-        <div class="browse-more"><span>Looking for something different?</span><button class="text-link" id="browseAll" type="button">Browse all sample jobs <span>→</span></button></div>
+          <!-- Remote Skills -->
+          <div class="module-card featured-module">
+            <div class="module-badge">NEW</div>
+            <div class="module-icon icon-blue">✦</div>
+            <div class="module-num">01</div>
+            <h3>Remote Skills Hub</h3>
+            <p>Master the 6 highest-paying remote skill domains: Prompt Engineering, AI Automation, Data Annotation, SQL Analytics, VA, and Data Entry — with verified platforms and free certifications.</p>
+            <a class="module-link" href="skills.html">Explore skills & rates →</a>
+          </div>
+
+          <!-- CV Builder -->
+          <div class="module-card">
+            <div class="module-icon icon-green">📄</div>
+            <div class="module-num">02</div>
+            <h3>CV & Cover Letter Builder</h3>
+            <p>Build executive-grade, ATS-compliant resumes and tailored cover letters with live preview and instant PDF export — formatted for international recruiters.</p>
+            <a class="module-link" href="resume.html">Launch CV builder →</a>
+          </div>
+
+          <!-- Mock Interviews -->
+          <div class="module-card">
+            <div class="module-icon icon-orange">🎤</div>
+            <div class="module-num">03</div>
+            <h3>Mock Interview Simulator</h3>
+            <p>Practice 6 high-stakes behavioral and technical recruiter questions with a live timer, speech dictation, STAR framework scoring, and coaching tips.</p>
+            <a class="module-link" href="interview.html">Start mock session →</a>
+          </div>
+
+          <!-- Find Jobs -->
+          <div class="module-card">
+            <div class="module-icon icon-purple">🔍</div>
+            <div class="module-num">04</div>
+            <h3>Find Jobs</h3>
+            <p>Browse 10+ verified international roles — with salary ranges, visa sponsorship filters, workplace type, and direct "Apply Now" links to official employer portals.</p>
+            <a class="module-link" href="findjobs.html">Search all positions →</a>
+          </div>
+
+        </div>
       </div>
     </section>
 
+    <!-- ── HOW IT WORKS ───────────────────────────────────────────────── -->
     <section class="how-section" id="how-it-works">
       <div class="container">
-        <div class="center-heading"><span class="section-kicker">SIMPLE STEPS. REAL PROGRESS.</span><h2>Your next move, <span>made simpler.</span></h2><p>Finding a job should feel clear, not confusing. Here is how NS WorkLink is designed to help.</p></div>
+        <div style="text-align:center;max-width:560px;margin:0 auto">
+          <div class="section-label">SIMPLE STEPS. REAL PROGRESS.</div>
+          <h2>Your next move, <span>made simpler.</span></h2>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px;line-height:1.9">Finding a job should feel clear, not confusing. Here is how NS Job Link is designed to help.</p>
+        </div>
         <div class="steps-grid">
-          <article class="step-card"><div class="step-number">01</div><div class="step-icon blue-icon">⌕</div><h3>Discover</h3><p>Explore opportunities by job title, location, work style, and experience level.</p><span class="step-bottom">Find what fits <b>↗</b></span></article>
-          <article class="step-card"><div class="step-number">02</div><div class="step-icon green-icon">◎</div><h3>Review</h3><p>Read the role details and check the employer's official application instructions.</p><span class="step-bottom">Make an informed choice <b>↗</b></span></article>
-          <article class="step-card"><div class="step-number">03</div><div class="step-icon orange-icon">↗</div><h3>Apply & grow</h3><p>Follow the application link, prepare your best application, and keep moving forward.</p><span class="step-bottom">Take your next step <b>↗</b></span></article>
+
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon-wrap icon-blue">⌕</div>
+            <h3>Discover</h3>
+            <p>Browse Rwanda jobs and global remote opportunities filtered by role, location, work style, and experience level.</p>
+            <a class="step-foot" href="findjobs.html"><span>Browse all jobs</span><b>↗</b></a>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon-wrap icon-green">◎</div>
+            <h3>Prepare</h3>
+            <p>Build your ATS resume, write a tailored cover letter, and sharpen your answers with the mock interview simulator.</p>
+            <a class="step-foot" href="resume.html"><span>Build your CV</span><b>↗</b></a>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon-wrap icon-orange" style="background:#fff0df;color:#c17c2c">↗</div>
+            <h3>Apply & Grow</h3>
+            <p>Click "Apply Now" on any listing to go directly to the employer's official application portal and submit your best application.</p>
+            <a class="step-foot" href="findjobs.html"><span>Start applying</span><b>↗</b></a>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <section class="employer-section" id="employers">
-      <div class="container employer-card">
-        <div class="employer-orb orb-one"></div><div class="employer-orb orb-two"></div>
-        <div class="employer-copy"><span class="employer-kicker">FOR EMPLOYERS & TEAMS</span><h2>Meet the people<br>who move you forward.</h2><p>Connect with motivated candidates and share your next opportunity with the NS WorkLink community.</p><a class="button button-light" href="mailto:hello@nsworklink.com?subject=Employer%20interest%20-%20NS%20WorkLink">Partner with us <span>↗</span></a></div>
-        <div class="employer-visual"><div class="people-card"><div class="people-heading"><span>COMMUNITY IN MOTION</span><span class="people-dots">•••</span></div><div class="people-avatars"><span class="person p1">A</span><span class="person p2">J</span><span class="person p3">M</span><span class="person p4">K</span><span class="person p5">+</span></div><h3>Great work starts<br>with the right connection.</h3><div class="people-line"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><small>Find talent. Share opportunity. Grow together.</small></div></div>
+    <!-- ── STATS BANNER ──────────────────────────────────────────────── -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <strong>10+</strong>
+            <span>VERIFIED JOB LISTINGS</span>
+            <small>Updated regularly</small>
+          </div>
+          <div class="stat-item">
+            <strong>120+</strong>
+            <span>GLOBAL COUNTRIES</span>
+            <small>International reach</small>
+          </div>
+          <div class="stat-item">
+            <strong>6</strong>
+            <span>SKILL DOMAINS</span>
+            <small>Remote & freelance</small>
+          </div>
+          <div class="stat-item">
+            <strong>Free</strong>
+            <span>CAREER TOOLS</span>
+            <small>CV + Interview + Skills</small>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="newsletter-section">
-      <div class="container newsletter-wrap"><div><span class="section-kicker">STAY IN THE LOOP</span><h2>Good opportunities<br><span>are worth sharing.</span></h2><p>Stay ready for your next career move. Email alerts will be available in a future release.</p></div><div class="newsletter-box"><div class="newsletter-icon">✉</div><h3>Job alerts are coming</h3><p>We are building a better way to keep you updated on new opportunities.</p><a class="text-link" href="#jobs">Explore available samples <span>→</span></a><small>No email signup yet — this is a homepage preview.</small></div></div>
+    <!-- ── EMPLOYER SECTION ──────────────────────────────────────────── -->
+    <section class="employer-section" id="employers">
+      <div class="container employer-card">
+        <div class="employer-orb orb-one"></div>
+        <div class="employer-orb orb-two"></div>
+        <div class="employer-copy">
+          <span class="employer-kicker">For Employers & Teams</span>
+          <h2>Meet the people<br>who move you forward.</h2>
+          <p>Connect with motivated candidates and share your next opportunity with the NS Job Link community of ambitious global talent.</p>
+          <button class="btn btn-white btn-sm" id="partnerBtn" onclick="document.getElementById('partnerModal').style.display='flex'">Partner with us ↗</button>
+        </div>
+        <div class="employer-visual">
+          <div class="people-card">
+            <div class="people-heading"><span>COMMUNITY IN MOTION</span><span>•••</span></div>
+            <div class="people-avatars">
+              <span class="person p1">A</span><span class="person p2">J</span>
+              <span class="person p3">M</span><span class="person p4">K</span><span class="person p5">+</span>
+            </div>
+            <h3>Great work starts<br>with the right connection.</h3>
+            <div class="people-bar">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <small>Find talent. Share opportunity. Grow together.</small>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- ── JOB ALERT / NEWSLETTER ────────────────────────────────────── -->
+    <section class="alert-section">
+      <div class="container alert-grid">
+        <div>
+          <div class="section-label">STAY IN THE LOOP</div>
+          <h2>Good opportunities<br><span>are worth sharing.</span></h2>
+          <p>Stay ready for your next career move. Explore current listings now and check back regularly for new postings.</p>
+        </div>
+        <div class="alert-box">
+          <div class="alert-icon">✉</div>
+          <h3>Job alerts coming soon</h3>
+          <p>We are building a smarter way to notify you when new roles that match your profile are posted.</p>
+          <a href="findjobs.html">Browse available jobs now <span>→</span></a>
+          <small>No sign-up required · Direct employer links · Free forever</small>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-main">
-      <a class="brand footer-brand" href="#"><img src="logo.png" alt="NS Job Link Logo" class="brand-logo"><span class="brand-copy"><strong>NS <b>Job Link</b></strong><small>Connect. Work. Grow.</small></span></a>
-      <p>Connecting ambition with opportunity.</p>
-      <div class="footer-links"><a href="#jobs">Find jobs</a><a href="#how-it-works">How it works</a><a href="#employers">For employers</a><a href="mailto:hello@nsworklink.com">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div>
+  <!-- ── PARTNER MODAL (Formspree) ──────────────────────────────────── -->
+  <div id="partnerModal" style="display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:16px;background:rgba(10,20,40,.7);backdrop-filter:blur(4px)" onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:#fff;border-radius:20px;width:min(540px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:modalIn .22s ease">
+      <!-- Header -->
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:24px 28px 20px;border-bottom:1px solid #e6ebf2">
+        <div>
+          <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:#315de8;text-transform:uppercase;margin-bottom:4px">FOR EMPLOYERS & PARTNERS</div>
+          <h3 style="font-family:Manrope,sans-serif;font-size:20px;font-weight:800;color:#10233f;margin:0;letter-spacing:-.4px">Partner with NS Job Link</h3>
+        </div>
+        <button onclick="document.getElementById('partnerModal').style.display='none'" style="border:0;background:#f1f4f8;border-radius:9px;width:34px;height:34px;font-size:22px;cursor:pointer;color:#617087;line-height:1;flex-shrink:0">×</button>
+      </div>
+
+      <!-- Success message (hidden until form submitted) -->
+      <div data-fs-success style="display:none;padding:40px 28px;text-align:center">
+        <div style="font-size:40px;margin-bottom:16px">✅</div>
+        <h4 style="font-family:Manrope,sans-serif;font-size:18px;color:#10233f;margin:0 0 8px">Message received!</h4>
+        <p style="font-size:13px;color:#68768b;margin:0 0 20px">Thank you for your interest. We'll get back to you within 2 business days.</p>
+        <button onclick="document.getElementById('partnerModal').style.display='none'" style="padding:10px 24px;background:#315de8;color:#fff;border:0;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer">Close</button>
+      </div>
+
+      <!-- Error message -->
+      <div data-fs-error style="display:none;padding:12px 28px;background:#fff5f5;border-left:3px solid #e05c5c;margin:16px 28px 0;border-radius:8px;font-size:12px;color:#c0392b;font-weight:600"></div>
+
+      <!-- Form body -->
+      <form id="partnerForm" style="padding:24px 28px 28px">
+        <p style="font-size:13px;color:#68768b;line-height:1.75;margin:0 0 24px">Fill in the form below and our team will reach out about posting jobs, partnerships, or advertising on NS Job Link.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:#68768b;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px">Full Name *</label>
+            <input type="text" name="name" required data-fs-field placeholder="e.g. Jean Pierre Uwimana" style="width:100%;border:1px solid #e6ebf2;border-radius:9px;padding:11px 13px;font-size:13px;outline:none;transition:border-color .2s;font-family:inherit" onfocus="this.style.borderColor='#315de8'" onblur="this.style.borderColor='#e6ebf2'">
+            <span data-fs-error="name" style="font-size:11px;color:#e05c5c"></span>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:#68768b;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px">Organisation / Company *</label>
+            <input type="text" name="organisation" required data-fs-field placeholder="e.g. Rwanda Development Board" style="width:100%;border:1px solid #e6ebf2;border-radius:9px;padding:11px 13px;font-size:13px;outline:none;transition:border-color .2s;font-family:inherit" onfocus="this.style.borderColor='#315de8'" onblur="this.style.borderColor='#e6ebf2'">
+            <span data-fs-error="organisation" style="font-size:11px;color:#e05c5c"></span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:11px;font-weight:700;color:#68768b;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px">Email Address *</label>
+          <input type="email" name="email" required data-fs-field placeholder="you@yourcompany.com" style="width:100%;border:1px solid #e6ebf2;border-radius:9px;padding:11px 13px;font-size:13px;outline:none;transition:border-color .2s;font-family:inherit" onfocus="this.style.borderColor='#315de8'" onblur="this.style.borderColor='#e6ebf2'">
+          <span data-fs-error="email" style="font-size:11px;color:#e05c5c"></span>
+        </div>
+
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:11px;font-weight:700;color:#68768b;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px">Phone Number</label>
+          <input type="tel" name="phone" data-fs-field placeholder="+250 7XX XXX XXX" style="width:100%;border:1px solid #e6ebf2;border-radius:9px;padding:11px 13px;font-size:13px;outline:none;transition:border-color .2s;font-family:inherit" onfocus="this.style.borderColor='#315de8'" onblur="this.style.borderColor='#e6ebf2'">
+        </div>
+
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:11px;font-weight:700;color:#68768b;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px">Partnership Type *</label>
+          <select name="partnership_type" required data-fs-field style="width:100%;border:1px solid #e6ebf2;border-radius:9px;padding:11px 13px;font-size:13px;outline:none;background:#fff;cursor:pointer;font-family:inherit;color:#18253b" onfocus="this.style.borderColor='#315de8'" onblur="this.style.borderColor='#e6ebf2'">
+            <option value="">Select a type…</option>
+            <option value="Post a Job">Post a Job Listing</option>
+            <option value="Employer Partnership">Employer Partnership</option>
+            <option value="Sponsor / Advertise">Sponsor / Advertise on NS Job Link</option>
+            <option value="NGO / Government Collaboration">NGO or Government Collaboration</option>
+            <option value="Other">Other — tell us below</option>
+          </select>
+          <span data-fs-error="partnership_type" style="font-size:11px;color:#e05c5c"></span>
+        </div>
+
+        <div style="margin-bottom:24px">
+          <label style="display:block;font-size:11px;font-weight:700;color:#68768b;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px">Message *</label>
+          <textarea name="message" required data-fs-field rows="4" placeholder="Tell us about your organisation, the roles you want to post, or how you'd like to partner with NS Job Link…" style="width:100%;border:1px solid #e6ebf2;border-radius:9px;padding:11px 13px;font-size:13px;outline:none;resize:vertical;min-height:100px;font-family:inherit;transition:border-color .2s" onfocus="this.style.borderColor='#315de8'" onblur="this.style.borderColor='#e6ebf2'"></textarea>
+          <span data-fs-error="message" style="font-size:11px;color:#e05c5c"></span>
+        </div>
+
+        <button type="submit" data-fs-submit-btn style="width:100%;padding:14px;background:#315de8;color:#fff;border:0;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;font-family:inherit" onmouseover="this.style.background='#2349c8'" onmouseout="this.style.background='#315de8'">
+          Send Message ↗
+        </button>
+        <p style="font-size:10px;color:#a0a9b7;text-align:center;margin-top:12px">We respond within 2 business days. No spam, ever.</p>
+      </form>
     </div>
-    <div class="container footer-bottom"><span>© <span id="currentYear"></span> NS WorkLink. All rights reserved.</span><span>Opportunities open doors. You take the next step.</span></div>
-    <div class="container footer-disclaimer">Job listings on NS Job Link include both verified international opportunities and sample listings. Always verify with the employer's official website before applying.</div>
+  </div>
+
+  <style>
+    @keyframes modalIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+
+  <!-- Formspree AJAX SDK -->
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    formspree('initForm', { formElement: '#partnerForm', formId: 'mkjrdkvk' });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div>
+          <div class="footer-brand">
+            <img src="logo.png" alt="NS Job Link Logo" class="footer-brand-logo">
+            <div class="footer-brand-name">
+              <strong>NS Job Link</strong>
+              <small>Connect. Work. Grow.</small>
+            </div>
+          </div>
+          <p class="footer-desc">International job discovery and career development platform connecting ambitious talent with verified global opportunities, remote-first roles, and relocation-sponsored positions.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Career Tools</h4>
+          <ul>
+            <li><a href="skills.html">✦ Remote Skills</a></li>
+            <li><a href="resume.html">CV & Cover Letter</a></li>
+            <li><a href="interview.html">Mock Interviews</a></li>
+            <li><a href="findjobs.html">Find Jobs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#employers">For Employers</a></li>
+            <li><a href="mailto:hello@nsjoblink.com">Contact Us</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#platform">Our tools</a></li>
+            <li><a href="#employers">Partner with us</a></li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> NS Job Link. All rights reserved.</span>
+        <div class="footer-bottom-right">
+          <span>Opportunities open doors. You take the next step.</span>
+        </div>
+      </div>
+      <div class="footer-disclaimer">Job listings on NS Job Link include verified international opportunities. Always confirm details with the employer's official website before applying.</div>
+    </div>
   </footer>
 
-  <dialog class="job-dialog" id="jobDialog" aria-labelledby="dialogTitle">
-    <div class="dialog-header"><span class="dialog-kicker">OPPORTUNITY DETAILS</span><button class="dialog-close" id="dialogClose" aria-label="Close details">×</button></div>
-    <div id="dialogContent"></div>
-  </dialog>
+  <script>
+    // Footer year
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav    = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => {
+      const open = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    });
+    // Close nav when a link is clicked
+    mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+  </script>
+
 </body>
 </html>
