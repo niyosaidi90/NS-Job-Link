@@ -540,6 +540,35 @@ document.getElementById("fInitials").addEventListener("input", () => {
   buildSwatches(document.getElementById("fLogo").value);
 });
 
+// ── Logo image upload handler ─────────────────────────────────────────────────
+document.getElementById("fLogoImage").addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    toast("⚠ Image too large — please use an image under 2 MB");
+    this.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const data = e.target.result;
+    document.getElementById("fLogoImageData").value = data;
+    document.getElementById("logoImgName").textContent = file.name;
+    const preview = document.getElementById("logoImgPreview");
+    preview.innerHTML = `<img src="${data}" style="width:100%;height:100%;object-fit:contain;border-radius:10px">`;
+    document.getElementById("clearLogoImg").style.display = "inline-block";
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("clearLogoImg").addEventListener("click", () => {
+  document.getElementById("fLogoImageData").value = "";
+  document.getElementById("fLogoImage").value = "";
+  document.getElementById("logoImgName").textContent = "No image selected — will use colour initial";
+  document.getElementById("logoImgPreview").innerHTML = "🏢";
+  document.getElementById("clearLogoImg").style.display = "none";
+});
+
 // ── List editor (responsibilities / requirements) ─────────────────────────────
 function buildListEditor(containerId, items) {
   const container = document.getElementById(containerId);
@@ -612,7 +641,9 @@ function renderTable(jobs) {
       </td>
       <td>
         <div class="job-row-info">
-          <div class="job-row-logo logo-${job.logo}">${escHTML(job.initials)}</div>
+          <div class="job-row-logo logo-${job.logo}" style="${job.logoImage ? `background:url('${job.logoImage}') center/contain no-repeat #fff;font-size:0` : ''}">
+            ${job.logoImage ? '' : escHTML(job.initials)}
+          </div>
           <div class="job-row-name">
             <strong>${escHTML(job.title)}</strong>
             <span>${escHTML(job.company)}</span>
@@ -666,28 +697,151 @@ function shareJob(id) {
   const job = jobs.find(j => j.id === id);
   if (!job) return;
 
-  // Build a shareable deep-link to the Find Jobs page with the job ID
-  const base = window.location.href.replace("admin.html", "findjobs.html");
-  const shareUrl = `${base}?job=${id}`;
-  const shareText = `${job.title} at ${job.company}\n📍 ${job.location}\n\nApply here: ${shareUrl}`;
+  // Build the unique permanent link for this specific job
+  const loc = window.location;
+  const base = loc.origin !== "null"
+    ? `${loc.origin}${loc.pathname.replace("admin.html", "findjobs.html")}`
+    : loc.href.replace("admin.html", "findjobs.html").split("?")[0];
+  const jobUrl = `${base}?job=${id}`;
 
-  // Try native share (mobile), fall back to clipboard
-  if (navigator.share) {
-    navigator.share({
-      title: `${job.title} — NS Job Link`,
-      text: `${job.title} at ${job.company} · ${job.location}`,
-      url: shareUrl
-    }).then(() => toast("✓ Job shared successfully"))
-      .catch(() => {});
-  } else {
-    navigator.clipboard.writeText(shareText)
-      .then(() => toast(`✓ Link copied! Share:\n${shareUrl}`))
-      .catch(() => {
-        // Fallback: show a dialog with the link
-        const msg = `Copy this link to share the job:\n\n${shareUrl}`;
-        window.prompt("Share this job link:", shareUrl);
-      });
-  }
+  // Show a dedicated share popup
+  openShareModal(job, jobUrl);
+}
+
+// ── Share modal ────────────────────────────────────────────────────────────────
+function openShareModal(job, jobUrl) {
+  // Remove old share modal if any
+  const old = document.getElementById("shareModalOverlay");
+  if (old) old.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = "shareModalOverlay";
+  overlay.style.cssText = `
+    position:fixed;inset:0;z-index:300;
+    background:rgba(16,35,63,.65);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;padding:16px;
+  `;
+
+  overlay.innerHTML = `
+    <div style="background:#fff;border-radius:18px;width:min(500px,100%);box-shadow:0 30px 80px rgba(16,35,63,.2);animation:slideIn .2s ease">
+
+      <!-- Header -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)">
+        <div>
+          <div style="font-size:10px;font-weight:800;letter-spacing:1.3px;color:var(--blue);text-transform:uppercase;margin-bottom:3px">Share Job Listing</div>
+          <h3 style="font-family:Manrope,sans-serif;font-size:16px;font-weight:800;color:var(--navy);margin:0">${escHTML(job.title)}</h3>
+          <p style="font-size:11px;color:var(--muted);margin:2px 0 0">${escHTML(job.company)} · ${escHTML(job.location)}</p>
+        </div>
+        <button id="shareModalClose" style="border:0;background:#f1f4f8;border-radius:8px;width:32px;height:32px;font-size:20px;cursor:pointer;color:#617087;flex-shrink:0">×</button>
+      </div>
+
+      <!-- Body -->
+      <div style="padding:22px 24px">
+
+        <!-- Unique URL display -->
+        <div style="margin-bottom:18px">
+          <label style="display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px">Unique Job Link</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div style="flex:1;background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:12px;color:var(--ink);word-break:break-all;font-family:monospace">
+              ${escHTML(jobUrl)}
+            </div>
+            <button id="copyJobUrl" style="flex-shrink:0;padding:11px 14px;background:var(--blue);color:#fff;border:0;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s">
+              📋 Copy
+            </button>
+          </div>
+          <p style="font-size:10px;color:var(--muted);margin-top:6px">
+            This link opens the Find Jobs page and automatically shows this job's full details.
+          </p>
+        </div>
+
+        <!-- Share options -->
+        <div style="margin-bottom:20px">
+          <label style="display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px">Share via</label>
+          <div style="display:flex;flex-wrap:wrap;gap:9px">
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/?text=${encodeURIComponent(`🔗 ${job.title} at ${job.company}\n📍 ${job.location}\n\nView & Apply: ${jobUrl}`)}" target="_blank" rel="noopener noreferrer"
+              style="display:inline-flex;align-items:center;gap:7px;padding:9px 15px;background:#e9fdf0;border:1px solid #b6edc8;border-radius:9px;font-size:12px;font-weight:700;color:#1a7a40;text-decoration:none">
+              <span style="font-size:16px">💬</span> WhatsApp
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:?subject=${encodeURIComponent(`Job Opportunity: ${job.title} at ${job.company}`)}&body=${encodeURIComponent(`Hi,\n\nI wanted to share this job opportunity with you:\n\n${job.title}\n${job.company} · ${job.location}\n\nView full details and apply here:\n${jobUrl}\n\nBest,\nNS Job Link`)}"
+              style="display:inline-flex;align-items:center;gap:7px;padding:9px 15px;background:#eef2ff;border:1px solid #c5d3ff;border-radius:9px;font-size:12px;font-weight:700;color:var(--blue);text-decoration:none">
+              <span style="font-size:16px">✉️</span> Email
+            </a>
+
+            <!-- Twitter/X -->
+            <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`📢 ${job.title} at ${job.company} — ${job.location}\n\nApply here: ${jobUrl} via @NSJobLink`)}" target="_blank" rel="noopener noreferrer"
+              style="display:inline-flex;align-items:center;gap:7px;padding:9px 15px;background:#f0f4ff;border:1px solid #d0d9f5;border-radius:9px;font-size:12px;font-weight:700;color:#1a2a5e;text-decoration:none">
+              <span style="font-size:16px">𝕏</span> X / Twitter
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(jobUrl)}" target="_blank" rel="noopener noreferrer"
+              style="display:inline-flex;align-items:center;gap:7px;padding:9px 15px;background:#e8f1fa;border:1px solid #b8d2ee;border-radius:9px;font-size:12px;font-weight:700;color:#0a66c2;text-decoration:none">
+              <span style="font-size:16px">💼</span> LinkedIn
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Full shareable message block -->
+        <div>
+          <label style="display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px">Ready-to-send message</label>
+          <textarea id="shareMessageText" rows="5" readonly style="width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.6;color:var(--ink);background:#f7f9fc;resize:none;font-family:inherit">${job.title} at ${job.company}
+📍 ${job.location} · ${job.type} · ${job.workplace}
+
+${job.description ? job.description.slice(0, 120) + (job.description.length > 120 ? '...' : '') : ''}
+
+🔗 View full details & apply:
+${jobUrl}</textarea>
+          <button id="copyShareMsg" style="margin-top:8px;font-size:11px;font-weight:700;color:var(--blue);background:none;border:1px dashed #c5d3ff;border-radius:8px;padding:7px 12px;cursor:pointer;width:100%">
+            📋 Copy full message
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div style="padding:14px 24px 20px;text-align:center">
+        <button id="shareModalDone" style="padding:10px 28px;background:#f4f6f9;color:var(--navy);border:0;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer">Done</button>
+      </div>
+
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  // Copy URL button
+  document.getElementById("copyJobUrl").addEventListener("click", function() {
+    navigator.clipboard.writeText(jobUrl).then(() => {
+      this.textContent = "✓ Copied!";
+      this.style.background = "var(--green)";
+      setTimeout(() => { this.textContent = "📋 Copy"; this.style.background = "var(--blue)"; }, 2200);
+    }).catch(() => { window.prompt("Copy this link:", jobUrl); });
+  });
+
+  // Copy full message button
+  document.getElementById("copyShareMsg").addEventListener("click", function() {
+    const msg = document.getElementById("shareMessageText").value;
+    navigator.clipboard.writeText(msg).then(() => {
+      this.textContent = "✓ Message copied!";
+      setTimeout(() => { this.textContent = "📋 Copy full message"; }, 2200);
+    }).catch(() => {
+      document.getElementById("shareMessageText").select();
+      document.execCommand("copy");
+    });
+  });
+
+  // Close buttons
+  const closeShare = () => overlay.remove();
+  document.getElementById("shareModalClose").addEventListener("click", closeShare);
+  document.getElementById("shareModalDone").addEventListener("click", closeShare);
+  overlay.addEventListener("click", e => { if (e.target === overlay) closeShare(); });
+  document.addEventListener("keydown", function escClose(e) {
+    if (e.key === "Escape") { closeShare(); document.removeEventListener("keydown", escClose); }
+  });
 }
 
 // ── Add / Edit modal ──────────────────────────────────────────────────────────
@@ -711,6 +865,20 @@ function openModal(id = null) {
   document.getElementById("fApplyUrl").value    = job?.applyUrl || "";
   document.getElementById("fDescription").value = job?.description || "";
   document.getElementById("fLogo").value        = job?.logo || "blue";
+
+  // Load logo image if editing
+  const existingImg = job?.logoImage || "";
+  document.getElementById("fLogoImageData").value = existingImg;
+  if (existingImg) {
+    document.getElementById("logoImgPreview").innerHTML = `<img src="${existingImg}" style="width:100%;height:100%;object-fit:contain;border-radius:10px">`;
+    document.getElementById("logoImgName").textContent = "Saved logo image";
+    document.getElementById("clearLogoImg").style.display = "inline-block";
+  } else {
+    document.getElementById("logoImgPreview").innerHTML = "🏢";
+    document.getElementById("logoImgName").textContent = "No image selected — will use colour initial";
+    document.getElementById("clearLogoImg").style.display = "none";
+    document.getElementById("fLogoImage").value = "";
+  }
 
   buildSwatches(job?.logo || "blue");
   buildListEditor("respEditor", job?.responsibilities || [""]);
@@ -769,6 +937,7 @@ document.getElementById("modalSave").addEventListener("click", () => {
     company,
     initials:       initials.toUpperCase().slice(0, 3),
     logo:           document.getElementById("fLogo").value,
+    logoImage:      document.getElementById("fLogoImageData").value || "",
     location,
     type:           document.getElementById("fType").value,
     workplace:      document.getElementById("fWorkplace").value,
@@ -915,7 +1084,7 @@ document.getElementById("importXmlInput").addEventListener("change", function ()
       renderTable(fresh);
       toast(`✓ Imported ${fresh.length} job${fresh.length !== 1 ? "s" : ""} from XML`);
     } catch (err) {
-      toast("✗ Could not read file — make sure it is a valid NS WorkLink XML export");
+      toast("✗ Could not read file — make sure it is a valid NS Job Link XML export");
     }
   };
   reader.readAsText(file);

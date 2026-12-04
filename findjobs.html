@@ -1191,7 +1191,7 @@
       <article class="job-card${job.featured ? " featured" : ""}" data-job-id="${job.id}">
         ${job.featured ? `<div class="featured-badge">⭐ Featured</div>` : ""}
         <div class="card-top">
-          <div class="company-logo ${logoClass(job.logo)}">${escHtml(job.initials || (job.company || "?")[0])}</div>
+          <div class="company-logo ${logoClass(job.logo)}" style="${job.logoImage ? `background:url('${job.logoImage}') center/contain no-repeat #fff;font-size:0;border:1px solid #e6ebf2` : ''}">${job.logoImage ? '' : escHtml(job.initials || (job.company || "?")[0])}</div>
           <button class="save-btn ${saved ? "saved" : ""}"
             data-save-id="${job.id}"
             aria-label="${saved ? "Unsave job" : "Save job"}">${saved ? "♥" : "♡"}</button>
@@ -1330,7 +1330,10 @@
 
     const bodyHTML = `
       <div class="modal-header">
-        <h2 class="modal-title" id="modalTitle">${escHtml(job.title)}</h2>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="${logoClass(job.logo)}" style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:Manrope,sans-serif;font-size:16px;font-weight:800;flex-shrink:0;${job.logoImage ? `background:url('${escHtml(job.logoImage)}') center/contain no-repeat #fff;font-size:0;border:1px solid #e6ebf2` : ''}">${job.logoImage ? '' : escHtml(job.initials || (job.company||'?')[0])}</div>
+          <h2 class="modal-title" id="modalTitle">${escHtml(job.title)}</h2>
+        </div>
         <button class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
       </div>
 
