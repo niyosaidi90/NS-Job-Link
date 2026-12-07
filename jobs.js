@@ -12,577 +12,454 @@ const JOBS_DATA = [
 
   {
     "id": 1,
-    "title": "ICT Officer",
-    "company": "Rwanda Development Board (RDB)",
-    "initials": "RD",
-    "logo": "blue",
-    "department": "Digital Transformation",
+    "title": "RISE Learning Facilitator (637 Places)",
+    "company": "Ministry of Education / UNICEF / Mastercard Foundation",
+    "initials": "RS",
+    "logo": "green",
+    "department": "Education & Youth",
     "region": "Rwanda",
-    "location": "Kigali, Rwanda",
-    "type": "Full-time",
+    "location": "All 30 Districts, Rwanda",
+    "type": "Internship",
     "workplace": "On-site",
-    "experience": "Intermediate",
-    "posted": "Posted 20 Nov 2026",
-    "salaryMin": 800000,
-    "salaryMax": 1200000,
+    "experience": "Entry level",
+    "posted": "Posted 1 Dec 2026",
+    "salaryMin": 0,
+    "salaryMax": 0,
     "currency": "RWF",
     "salaryPeriod": "mo",
     "visaSponsored": false,
     "featured": true,
-    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20ICT%20Officer%20at%20RDB",
-    "description": "Support the digital transformation agenda of Rwanda Development Board by managing ICT systems, networks, and enterprise software used across all RDB departments.",
+    "applyUrl": "https://rise.dotrust.org",
+    "description": "The RISE (Resilience In Secondary Education) programme is recruiting 637 Learning Facilitators across all 30 districts of Rwanda to support out-of-school youth in their home sectors. Facilitators receive a monthly stipend, blended learning training, and a certificate on completion. Deadline: 14 December 2026.",
     "responsibilities": [
-      "Maintain and support ICT infrastructure including servers, networks, and workstations.",
-      "Provide first- and second-level technical support to staff across departments.",
-      "Assist with implementation of new software systems and digital tools.",
-      "Ensure data security, backup procedures, and system documentation are up to date."
+      "Support out-of-school youth in assigned home sector through blended learning.",
+      "Facilitate learning sessions and mentor young people in the community.",
+      "Track learner progress and report to programme coordinators.",
+      "Participate in training and coaching sessions provided by the programme."
     ],
     "requirements": [
-      "Bachelor's degree in Computer Science, IT, or related field.",
-      "2+ years of experience in ICT support or systems administration.",
-      "Knowledge of networking, Windows Server, and enterprise software.",
-      "Strong communication skills in English and Kinyarwanda."
+      "Bachelor's degree (A0) in Education or related field; A1 in Education with teaching experience considered.",
+      "Aged 21–35 and living in the sector you are applying for.",
+      "Fluent in Kinyarwanda and English with good digital skills.",
+      "Have CV, degree certificate, and ID ready (PDF or photo, max 5 MB each). Young women, youth with disabilities and refugees are strongly encouraged to apply."
     ],
     "benefits": [
-      "Government health insurance coverage",
-      "Pension contributions (RSSB)",
-      "Professional development training",
-      "Transport allowance"
+      "Monthly stipend provided",
+      "Certificate on completion",
+      "Training and coaching in blended learning",
+      "Opportunity to mentor youth in your own community"
     ]
   },
 
   {
     "id": 2,
-    "title": "Finance Officer",
-    "company": "Imbuto Foundation",
-    "initials": "IF",
-    "logo": "green",
-    "department": "Finance & Administration",
+    "title": "ICT Teacher (A0)",
+    "company": "Rwanda TVET Board (RTB)",
+    "initials": "RT",
+    "logo": "blue",
+    "department": "Technical & Vocational Education",
     "region": "Rwanda",
-    "location": "Kigali, Rwanda",
+    "location": "Rwanda (Assigned TVET School)",
     "type": "Full-time",
     "workplace": "On-site",
-    "experience": "Intermediate",
-    "posted": "Posted 19 Nov 2026",
-    "salaryMin": 700000,
-    "salaryMax": 1000000,
+    "experience": "Entry level",
+    "posted": "Posted 30 Nov 2026",
+    "salaryMin": 0,
+    "salaryMax": 0,
     "currency": "RWF",
     "salaryPeriod": "mo",
     "visaSponsored": false,
-    "featured": false,
-    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20Finance%20Officer%20at%20Imbuto",
-    "description": "Manage day-to-day financial operations including budgeting, accounting, and donor reporting for a leading Rwandan foundation focused on youth and women empowerment.",
+    "featured": true,
+    "applyUrl": "https://erecruitment.rw",
+    "description": "Deliver quality ICT training in a TVET school under Rwanda TVET Board. Prepare pedagogical documents, facilitate practical learning, conduct assessments, and maintain equipment to international standards. Level 6.II — Deadline: 8 December 2026.",
     "responsibilities": [
-      "Prepare monthly financial reports and donor accountability statements.",
-      "Process payments, invoices, and petty cash management.",
-      "Support annual audit preparation and work with external auditors.",
-      "Monitor project budgets and flag variances to management."
+      "Prepare pedagogical documents and deliver training as per module outcomes.",
+      "Conduct formative and summative assessments and provide timely feedback to students.",
+      "Maintain tools, equipment, and consumables required for practical training sessions.",
+      "Collaborate with industry partners to keep training relevant to labour market needs and develop student portfolios."
     ],
     "requirements": [
-      "Bachelor's degree in Accounting, Finance, or Business Administration.",
-      "CPA or ACCA qualification (or in progress) is an advantage.",
-      "Minimum 2 years of experience in finance or accounting.",
-      "Proficiency in accounting software (QuickBooks, Sage, or similar)."
+      "Bachelor's of Technology in Information Technology.",
+      "0 years of relevant experience required — fresh graduates are welcome.",
+      "Knowledge of TVET system and practical teaching methodology.",
+      "Verbal and written communication skills in English. Psychometric Test + Written exam required."
     ],
     "benefits": [
-      "Medical insurance",
-      "RSSB pension contributions",
-      "Annual performance bonus",
-      "Flexible working hours"
+      "Government salary scale (Level 6.II)",
+      "RSSB pension and health insurance",
+      "Statutory public service benefits",
+      "Professional development through Rwanda TVET Board"
     ]
   },
 
   {
     "id": 3,
-    "title": "Agricultural Extension Officer",
-    "company": "Rwanda Agriculture & Animal Resources Development Board (RAB)",
-    "initials": "RA",
-    "logo": "green",
-    "department": "Crop Production",
+    "title": "IT Technician",
+    "company": "Rwanda TVET Board (RTB)",
+    "initials": "RT",
+    "logo": "dark",
+    "department": "Technical Support",
     "region": "Rwanda",
-    "location": "Musanze, Northern Province, Rwanda",
+    "location": "Rwanda (Assigned TVET School)",
     "type": "Full-time",
     "workplace": "On-site",
     "experience": "Entry level",
-    "posted": "Posted 18 Nov 2026",
-    "salaryMin": 500000,
-    "salaryMax": 750000,
+    "posted": "Posted 30 Nov 2026",
+    "salaryMin": 0,
+    "salaryMax": 0,
     "currency": "RWF",
     "salaryPeriod": "mo",
     "visaSponsored": false,
     "featured": false,
-    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20Agricultural%20Extension%20Officer%20RAB",
-    "description": "Provide technical advisory services to smallholder farmers in the Northern Province, promoting modern farming techniques, improved seeds, and sustainable land management.",
+    "applyUrl": "https://erecruitment.rw",
+    "description": "Support and maintain the school's computer systems, networks, and digital learning infrastructure to ensure uninterrupted ICT services for students and staff at a Rwanda TVET school. Level 8.II — Deadline: 8 December 2026.",
     "responsibilities": [
-      "Conduct farm visits and provide hands-on technical training to farmers.",
-      "Promote adoption of improved crop varieties and farming inputs.",
-      "Collect and report field data on crop production and farmer adoption rates.",
-      "Coordinate with local authorities and cooperatives on agricultural programs."
+      "Support and maintain computer systems, networks, printers, and devices.",
+      "Manage user accounts, system security, and data protection.",
+      "Support teaching and learning through ICT tools and e-learning systems.",
+      "Maintain ICT inventory, documentation, and provide training and guidance to staff."
     ],
     "requirements": [
-      "Bachelor's degree in Agriculture, Agronomy, or related field.",
-      "Ability to communicate fluently in Kinyarwanda.",
-      "Willingness to work in rural field environments.",
-      "Valid motorcycle driving licence is an advantage."
+      "Advanced Diploma in Software Engineering, Computer Science, BIT, Computer Application, or ICT.",
+      "0 years of relevant experience required — fresh graduates welcome.",
+      "Knowledge of ICT equipment specifications and e-learning tools.",
+      "High integrity, confidentiality, and teamwork skills. Psychometric Test + Written exam required."
     ],
     "benefits": [
-      "Government health insurance",
-      "RSSB pension",
-      "Field allowance and transport",
-      "Housing support in assigned district"
+      "Government salary scale (Level 8.II)",
+      "RSSB pension and health insurance",
+      "Statutory public service benefits",
+      "Supportive school ICT environment"
     ]
   },
 
   {
     "id": 4,
-    "title": "Sales Representative – Mobile Money",
-    "company": "MTN Rwanda",
-    "initials": "MT",
+    "title": "Communication and Mass Education Specialist",
+    "company": "National Child Development Agency (NCD)",
+    "initials": "NC",
     "logo": "orange",
-    "department": "Mobile Financial Services",
+    "department": "Communications",
     "region": "Rwanda",
     "location": "Kigali, Rwanda",
-    "type": "Full-time",
+    "type": "Contract",
     "workplace": "On-site",
-    "experience": "Entry level",
-    "posted": "Posted 17 Nov 2026",
-    "salaryMin": 400000,
-    "salaryMax": 600000,
+    "experience": "Intermediate",
+    "posted": "Posted 3 Dec 2026",
+    "salaryMin": 0,
+    "salaryMax": 0,
     "currency": "RWF",
     "salaryPeriod": "mo",
     "visaSponsored": false,
     "featured": false,
-    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20MTN%20Rwanda%20Sales%20Representative",
-    "description": "Drive Mobile Money merchant and agent acquisition across assigned Kigali sectors, promoting MTN MoMo products including payments, savings, and lending services.",
+    "applyUrl": "https://erecruitment.rw",
+    "description": "Lead communications and mass education initiatives for the National Child Development Agency, managing web and social media presence, press relations, and community awareness on Early Childhood Development (ECD). Level 3.II — Deadline: 11 December 2026.",
     "responsibilities": [
-      "Recruit and onboard new MoMo agents and merchants in assigned territory.",
-      "Provide product training and ongoing support to active agents.",
-      "Meet monthly acquisition and transaction volume targets.",
-      "Report daily sales activities and market feedback to the team leader."
+      "Update NCD website and social media accounts (Twitter, Facebook, Flickr).",
+      "Develop and implement the NCD Communication Strategy.",
+      "Ensure media coverage of NCD activities including TV, photo, and web content.",
+      "Prepare quarterly and annual communications and activity reports."
     ],
     "requirements": [
-      "A-Level certificate or Bachelor's degree in any field.",
-      "Strong interpersonal and persuasion skills.",
-      "Prior sales or customer service experience is an advantage.",
-      "Good knowledge of Kigali sectors and local communities."
+      "Bachelor's in Communication, Journalism, or Media with 3 years experience; or Master's with 1 year experience.",
+      "Fluency in Kinyarwanda, English, and/or French; Swahili is an advantage.",
+      "Strong communication, problem-solving, and decision-making skills.",
+      "Psychometric Test + Written + Oral exam required. Reports to Director General."
     ],
     "benefits": [
-      "Base salary + commission on targets",
-      "Airtime allowance",
-      "Medical insurance",
-      "Career growth opportunities within MTN"
+      "Contract employment with NCD (Level 3.II)",
+      "RSSB-eligible benefits",
+      "Government health coverage",
+      "Career growth in national child development sector"
     ]
   },
 
   {
     "id": 5,
-    "title": "Project Coordinator – Youth Employment",
-    "company": "GIZ Rwanda",
-    "initials": "GZ",
-    "logo": "blue",
-    "department": "Employment & Skills",
+    "title": "Director of Administration and Financial Unit",
+    "company": "Special Guarantee Fund (SGF)",
+    "initials": "SG",
+    "logo": "purple",
+    "department": "Finance & Administration",
     "region": "Rwanda",
     "location": "Kigali, Rwanda",
     "type": "Contract",
-    "workplace": "Hybrid",
-    "experience": "Intermediate",
-    "posted": "Posted 16 Nov 2026",
-    "salaryMin": 1200000,
-    "salaryMax": 1800000,
+    "workplace": "On-site",
+    "experience": "Experienced",
+    "posted": "Posted 3 Dec 2026",
+    "salaryMin": 0,
+    "salaryMax": 0,
     "currency": "RWF",
     "salaryPeriod": "mo",
     "visaSponsored": false,
     "featured": true,
-    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20GIZ%20Project%20Coordinator",
-    "description": "Coordinate implementation of a GIZ-funded youth employment project in Rwanda, working with TVET institutions, private sector partners, and government agencies to connect young people with dignified work.",
+    "applyUrl": "https://erecruitment.rw",
+    "description": "Lead and supervise the Administration and Financial Unit of the Special Guarantee Fund, overseeing financial management, budget preparation, audit, personnel policies, and regulatory compliance. Level 3.II — Deadline: 11 December 2026.",
     "responsibilities": [
-      "Coordinate project activities across implementing partners and stakeholders.",
-      "Prepare progress reports, work plans, and donor documentation.",
-      "Facilitate workshops, training events, and stakeholder meetings.",
-      "Monitor indicators and collect data for project evaluation."
+      "Coordinate and supervise unit activities and ensure financial and personnel policies are implemented.",
+      "Prepare quarterly, semester, and annual financial reports and investment plans.",
+      "Manage budget preparation, accounts reconciliation, and outstanding debt recovery.",
+      "Supervise audit of insurance premiums and evaluate staff under supervision."
     ],
     "requirements": [
-      "Bachelor's degree in Social Sciences, Development Studies, or related field.",
-      "3+ years of project coordination experience, preferably in development sector.",
-      "Strong report writing and communication skills in English.",
-      "Experience working with youth, TVET, or employment programmes is a plus."
+      "Bachelor's in Accounting, Finance, or Management with Finance specialization (3 years experience); or ACCA/CPA qualification.",
+      "Knowledge of Rwanda Public Financial Law and SMART IFMIS system.",
+      "Leadership, planning, organizational, and budgeting skills.",
+      "Fluent in Kinyarwanda, English, and/or French. Psychometric Test + Written + Oral exam required."
     ],
     "benefits": [
-      "Competitive GIZ salary scale",
-      "Medical insurance for employee and family",
-      "Annual leave of 21 working days",
-      "Professional development support"
-    ]
-  },
-
-  {
-    "id": 6,
-    "title": "Nurse – General Ward",
-    "company": "King Faisal Hospital Rwanda",
-    "initials": "KF",
-    "logo": "pink",
-    "department": "Clinical Services",
-    "region": "Rwanda",
-    "location": "Kigali, Rwanda",
-    "type": "Full-time",
-    "workplace": "On-site",
-    "experience": "Entry level",
-    "posted": "Posted 15 Nov 2026",
-    "salaryMin": 600000,
-    "salaryMax": 900000,
-    "currency": "RWF",
-    "salaryPeriod": "mo",
-    "visaSponsored": false,
-    "featured": false,
-    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20Nurse%20King%20Faisal%20Hospital",
-    "description": "Provide high-quality bedside nursing care to patients in the general ward, working as part of a multidisciplinary clinical team at Rwanda's leading referral hospital.",
-    "responsibilities": [
-      "Assess, plan, implement and evaluate nursing care for patients.",
-      "Administer medications and monitor patient progress.",
-      "Maintain accurate patient records and clinical documentation.",
-      "Coordinate with doctors, physiotherapists, and other clinical staff."
-    ],
-    "requirements": [
-      "Bachelor's or Advanced Diploma in Nursing from a recognised institution.",
-      "Valid registration with the Rwanda Allied Health Professions Council (RPHC).",
-      "Minimum 1 year of clinical nursing experience.",
-      "Strong commitment to patient-centred care."
-    ],
-    "benefits": [
-      "Competitive salary above public sector scale",
-      "Medical insurance",
-      "Continuing professional development",
-      "Uniform and meal allowance"
-    ]
-  },
-
-  {
-    "id": 7,
-    "title": "Secondary School Teacher – Mathematics",
-    "company": "Green Hills Academy",
-    "initials": "GH",
-    "logo": "dark",
-    "department": "Academic",
-    "region": "Rwanda",
-    "location": "Kigali, Rwanda",
-    "type": "Full-time",
-    "workplace": "On-site",
-    "experience": "Entry level",
-    "posted": "Posted 14 Nov 2026",
-    "salaryMin": 500000,
-    "salaryMax": 800000,
-    "currency": "RWF",
-    "salaryPeriod": "mo",
-    "visaSponsored": false,
-    "featured": false,
-    "applyUrl": "mailto:hello@nsjoblink.com?subject=Application%20-%20Maths%20Teacher%20Green%20Hills",
-    "description": "Teach Mathematics to secondary school students (S1–S6) at one of Kigali's leading private schools, following the Rwanda National Curriculum and Cambridge International framework.",
-    "responsibilities": [
-      "Plan and deliver engaging Mathematics lessons for S1–S6 classes.",
-      "Prepare and mark assessments, assignments, and national exam practice papers.",
-      "Track student progress and communicate with parents on academic performance.",
-      "Participate in school activities, meetings, and professional development."
-    ],
-    "requirements": [
-      "Bachelor's degree in Mathematics, Education, or Mathematics with Education.",
-      "Teaching licence from Rwanda Education Board (REB) or willingness to obtain.",
-      "Strong subject knowledge up to A-level and Cambridge IGCSE.",
-      "Passionate about student success and inclusive teaching."
-    ],
-    "benefits": [
-      "Competitive private school salary",
-      "Medical insurance",
-      "School fee discount for teachers' children",
-      "Annual training and CPD opportunities"
+      "Senior contract position (Level 3.II)",
+      "Competitive government remuneration",
+      "RSSB pension and health insurance",
+      "Strategic leadership role in national financial institution"
     ]
   },
 
   // ── REMOTE / INTERNATIONAL JOBS ──────────────────────────────────────────
 
   {
-    "id": 8,
-    "title": "Remote Data Entry Specialist",
-    "company": "Appen",
-    "initials": "AP",
+    "id": 6,
+    "title": "Marketing Director",
+    "company": "micro1",
+    "initials": "M1",
     "logo": "blue",
-    "department": "AI Data Operations",
+    "department": "Marketing Strategy",
     "region": "Remote/International",
-    "location": "Remote · Africa Eligible",
-    "type": "Freelance",
+    "location": "Remote · Worldwide",
+    "type": "Contract",
     "workplace": "Remote",
-    "experience": "Entry level",
-    "posted": "Posted 21 Nov 2026",
-    "salaryMin": 14,
-    "salaryMax": 25,
+    "experience": "Experienced",
+    "posted": "Posted 4 Dec 2026",
+    "salaryMin": 0,
+    "salaryMax": 0,
     "currency": "$",
     "salaryPeriod": "hr",
     "visaSponsored": false,
     "featured": true,
-    "applyUrl": "https://appen.com/",
-    "description": "Complete flexible data entry, categorisation, and AI training tasks from anywhere in the world. Projects include text annotation, image labelling, and search evaluation.",
+    "applyUrl": "https://micro1.ai/",
+    "description": "Contribute your strategic marketing expertise to an AI training project. Develop realistic marketing scenarios and evaluate AI-generated outputs related to marketing strategy, brand positioning, campaign planning, budget allocation, and business growth.",
     "responsibilities": [
-      "Complete assigned data tasks accurately within project guidelines.",
-      "Label, categorise, and annotate text, images, or audio data.",
-      "Meet daily or weekly task quotas as defined per project.",
-      "Report issues with task guidelines to the project team."
+      "Develop realistic marketing tasks and scenarios based on professional experience.",
+      "Create and evaluate comprehensive marketing strategies aligned with revenue objectives.",
+      "Assess brand positioning, go-to-market strategies, and multichannel campaigns.",
+      "Provide structured feedback on AI-generated outputs focusing on strategic accuracy and commercial relevance."
     ],
     "requirements": [
-      "Reliable internet connection and a personal computer.",
-      "Good command of English (written).",
-      "Attention to detail and ability to follow instructions precisely.",
-      "No prior experience required — training provided."
+      "Professional experience in marketing leadership, strategy, brand management, or commercial marketing.",
+      "Experience leading marketing teams, initiatives, or cross-functional projects.",
+      "Strong understanding of marketing performance metrics and commercial objectives.",
+      "Strong analytical, communication, and written skills."
     ],
     "benefits": [
-      "Work from anywhere, any time",
-      "Flexible hours — work as much or as little as you like",
-      "Payment via PayPal or bank transfer",
-      "Access to multiple concurrent projects"
+      "Fully remote — work on your own schedule",
+      "Competitive contractor compensation",
+      "Engage with cutting-edge AI development",
+      "Part-time and flexible hours"
+    ]
+  },
+
+  {
+    "id": 7,
+    "title": "Rubrics Expert – Generalist",
+    "company": "Mercor",
+    "initials": "MC",
+    "logo": "purple",
+    "department": "AI Evaluation",
+    "region": "Remote/International",
+    "location": "Remote · Worldwide",
+    "type": "Contract",
+    "workplace": "Remote",
+    "experience": "Experienced",
+    "posted": "Posted 4 Dec 2026",
+    "salaryMin": 85,
+    "salaryMax": 110,
+    "currency": "$",
+    "salaryPeriod": "hr",
+    "visaSponsored": false,
+    "featured": true,
+    "applyUrl": "https://mercor.com/",
+    "description": "Build evaluation tasks testing how well AI models handle everyday professional work — finding and reconciling information scattered across chats, emails, meeting notes, and files, and turning it into a finished deliverable a colleague would actually use. Must be available 25+ hours per week.",
+    "responsibilities": [
+      "Write realistic professional task requests inside simulated company environments.",
+      "Build golden answers and artifacts (slide decks, memos, spreadsheet models) for each task.",
+      "Map where every supporting fact lives in the simulated environment.",
+      "Author grading rubrics that a model's output is scored against, with criteria a correct answer cannot miss."
+    ],
+    "requirements": [
+      "Bachelor's degree or higher.",
+      "Background in consulting, professional services, finance, or comparable generalist role.",
+      "Fluent English and real working fluency building slide decks, memos, and spreadsheet models.",
+      "Available 25+ hours per week and able to start immediately. Payments weekly via Stripe or Wise."
+    ],
+    "benefits": [
+      "$85–$110 per hour",
+      "Weekly payments via Stripe or Wise",
+      "Fully remote — work on your own schedule",
+      "Contribute to frontier AI model development"
+    ]
+  },
+
+  {
+    "id": 8,
+    "title": "Rubrics Expert – Technology & Software",
+    "company": "Mercor",
+    "initials": "MC",
+    "logo": "dark",
+    "department": "AI Evaluation – Tech Track",
+    "region": "Remote/International",
+    "location": "Remote · Worldwide",
+    "type": "Contract",
+    "workplace": "Remote",
+    "experience": "Experienced",
+    "posted": "Posted 4 Dec 2026",
+    "salaryMin": 80,
+    "salaryMax": 120,
+    "currency": "$",
+    "salaryPeriod": "hr",
+    "visaSponsored": false,
+    "featured": false,
+    "applyUrl": "https://mercor.com/",
+    "description": "Build evaluation tasks covering the technology and software track: engineering and release management work such as service levels, release risk and defect severity. Write realistic scenarios and author weighted rubrics that frontier AI models are graded against. Must be available 25+ hours per week.",
+    "responsibilities": [
+      "Write scenarios and requests as a real technical colleague would send them.",
+      "Carry out the work yourself to produce the finished deliverable.",
+      "Document the reasoning path you took to reach your answer.",
+      "Author a weighted rubric including criteria a correct deliverable cannot get wrong."
+    ],
+    "requirements": [
+      "Bachelor's degree or higher with professional experience in technology strategy, product management, program management, or engineering.",
+      "Fluent English.",
+      "Available 25+ hours per week and able to start immediately.",
+      "Tasks must be hard enough that frontier AI models still fail them. Payments weekly via Stripe or Wise."
+    ],
+    "benefits": [
+      "$80–$120 per hour",
+      "Weekly payments via Stripe or Wise",
+      "Fully remote — work on your own schedule",
+      "Collaborate with leading AI researchers"
     ]
   },
 
   {
     "id": 9,
-    "title": "Virtual Assistant (Remote)",
-    "company": "Time Etc",
-    "initials": "TE",
+    "title": "Marketing Analytics Lead",
+    "company": "micro1",
+    "initials": "M1",
     "logo": "green",
-    "department": "Executive Support",
+    "department": "Marketing Analytics",
     "region": "Remote/International",
     "location": "Remote · Worldwide",
-    "type": "Part-time",
+    "type": "Contract",
     "workplace": "Remote",
-    "experience": "Entry level",
-    "posted": "Posted 20 Nov 2026",
-    "salaryMin": 18,
-    "salaryMax": 30,
+    "experience": "Intermediate",
+    "posted": "Posted 4 Dec 2026",
+    "salaryMin": 20,
+    "salaryMax": 50,
     "currency": "$",
     "salaryPeriod": "hr",
     "visaSponsored": false,
     "featured": false,
-    "applyUrl": "https://web.timeetc.com/",
-    "description": "Provide remote administrative support to busy executives and entrepreneurs — managing emails, calendars, travel booking, research tasks, and document preparation.",
+    "applyUrl": "https://micro1.ai/",
+    "description": "Support an AI training project by developing realistic marketing analytics tasks and evaluating how AI systems interpret performance data, measure campaign effectiveness, and translate insights into actionable business recommendations.",
     "responsibilities": [
-      "Manage and organise client email inboxes and calendar appointments.",
-      "Conduct research and compile briefing documents.",
-      "Book travel, meetings, and handle scheduling conflicts.",
-      "Prepare reports, presentations, and formatted documents."
+      "Develop realistic marketing analytics and performance measurement tasks.",
+      "Analyse and evaluate marketing data across channels, campaigns, and content.",
+      "Identify inconsistencies and gaps across marketing data sources.",
+      "Evaluate AI-generated reports and insights for analytical accuracy and commercial relevance."
     ],
     "requirements": [
-      "Excellent written and spoken English.",
-      "Strong organisational skills and attention to detail.",
-      "Proficiency in Google Workspace (Gmail, Docs, Sheets, Calendar).",
-      "Reliable internet connection and availability during agreed hours."
+      "Professional experience in marketing analytics, performance measurement, digital marketing, or content marketing.",
+      "Hands-on experience analysing marketing performance and translating data into recommendations.",
+      "Understanding of marketing KPIs, attribution, or campaign effectiveness.",
+      "Experience with GA4, Google Search Console, or similar tools preferred."
     ],
     "benefits": [
-      "Fully remote — work from home",
-      "Consistent client relationships (no one-off gigs)",
-      "Weekly pay via direct bank transfer",
-      "Flexible part-time schedule"
+      "$20–$50 per hour",
+      "Fully remote and flexible hours",
+      "Part-time contractor engagement",
+      "AI training project with leading data lab"
     ]
   },
 
   {
     "id": 10,
-    "title": "AI Content Reviewer & Annotator",
-    "company": "Scale AI",
-    "initials": "SA",
-    "logo": "purple",
-    "department": "RLHF & Data Quality",
-    "region": "Remote/International",
-    "location": "Remote · Global",
-    "type": "Freelance",
-    "workplace": "Remote",
-    "experience": "Entry level",
-    "posted": "Posted 21 Nov 2026",
-    "salaryMin": 20,
-    "salaryMax": 45,
-    "currency": "$",
-    "salaryPeriod": "hr",
-    "visaSponsored": false,
-    "featured": true,
-    "applyUrl": "https://scale.com/jobs",
-    "description": "Review and rank AI-generated responses, write high-quality prompts, and provide structured feedback to improve large language models at one of the world's leading AI data companies.",
-    "responsibilities": [
-      "Evaluate and rank AI responses based on accuracy, helpfulness, and safety.",
-      "Write creative and technical prompts for AI training datasets.",
-      "Provide written rationales explaining your preference rankings.",
-      "Follow detailed annotation guidelines with high consistency and quality."
-    ],
-    "requirements": [
-      "Strong English writing ability (C1 or higher).",
-      "Logical thinking and ability to evaluate nuanced text carefully.",
-      "Background in STEM, writing, law, medicine, or coding is a strong advantage.",
-      "Reliable computer and internet access."
-    ],
-    "benefits": [
-      "High pay rates for specialised domains (coding, medicine, law)",
-      "Flexible hours — log on whenever you want",
-      "Payment via PayPal or Payoneer",
-      "Work on cutting-edge AI systems"
-    ]
-  },
-
-  {
-    "id": 11,
-    "title": "Freelance Graphic Designer",
-    "company": "99designs by Vista",
-    "initials": "9D",
-    "logo": "pink",
-    "department": "Creative Services",
+    "title": "Growth Marketing Manager",
+    "company": "micro1",
+    "initials": "M1",
+    "logo": "orange",
+    "department": "Growth & Lifecycle Marketing",
     "region": "Remote/International",
     "location": "Remote · Worldwide",
-    "type": "Freelance",
+    "type": "Contract",
     "workplace": "Remote",
     "experience": "Intermediate",
-    "posted": "Posted 19 Nov 2026",
-    "salaryMin": 25,
-    "salaryMax": 85,
-    "currency": "$",
-    "salaryPeriod": "hr",
-    "visaSponsored": false,
-    "featured": false,
-    "applyUrl": "https://99designs.com/designers",
-    "description": "Join 99designs and compete for or win direct client projects in logo design, branding, web design, packaging, and illustration — working entirely on your own schedule.",
-    "responsibilities": [
-      "Submit design entries to client contests or accept direct project invitations.",
-      "Communicate with clients to understand brand vision and requirements.",
-      "Deliver final files in required formats (AI, PDF, PNG, etc.).",
-      "Revise designs based on client feedback until satisfaction."
-    ],
-    "requirements": [
-      "Strong portfolio demonstrating graphic design work.",
-      "Proficiency in Adobe Illustrator, Photoshop, or Figma.",
-      "Good English communication for client collaboration.",
-      "Self-motivated with the ability to meet project deadlines."
-    ],
-    "benefits": [
-      "Set your own rates and working hours",
-      "Global client base across 90+ countries",
-      "Secure payment via the 99designs platform",
-      "Build a verifiable international portfolio"
-    ]
-  },
-
-  {
-    "id": 12,
-    "title": "Online English Tutor",
-    "company": "Preply",
-    "initials": "PR",
-    "logo": "orange",
-    "department": "Education",
-    "region": "Remote/International",
-    "location": "Remote · Worldwide",
-    "type": "Freelance",
-    "workplace": "Remote",
-    "experience": "Entry level",
-    "posted": "Posted 18 Nov 2026",
-    "salaryMin": 15,
+    "posted": "Posted 4 Dec 2026",
+    "salaryMin": 20,
     "salaryMax": 40,
     "currency": "$",
     "salaryPeriod": "hr",
     "visaSponsored": false,
     "featured": false,
-    "applyUrl": "https://preply.com/en/teach",
-    "description": "Teach English online to students from around the world on the Preply platform — set your own availability, choose your rates, and build a stable base of recurring students.",
+    "applyUrl": "https://micro1.ai/",
+    "description": "Contribute your growth marketing expertise to an AI training project. Develop realistic growth marketing tasks and evaluate AI-generated strategies related to customer acquisition, conversion, lifecycle marketing, and retention.",
     "responsibilities": [
-      "Conduct 1-on-1 or group English lessons via video call.",
-      "Prepare personalised lesson plans based on student goals.",
-      "Track student progress and provide constructive feedback.",
-      "Respond to student messages and booking requests promptly."
+      "Develop realistic growth marketing tasks and scenarios based on professional workflows.",
+      "Create and evaluate customer acquisition, activation, conversion, and retention strategies.",
+      "Assess customer journeys, onboarding sequences, and automated marketing campaigns.",
+      "Provide structured feedback on AI-generated marketing strategies and commercial reasoning."
     ],
     "requirements": [
-      "Fluent English speaker (native or near-native).",
-      "TEFL/TESOL certificate is a strong advantage but not required.",
-      "Reliable internet and a quiet, professional environment for lessons.",
-      "Patient, encouraging teaching style."
+      "Professional experience in growth marketing, lifecycle marketing, CRM, or email marketing.",
+      "Hands-on experience developing or optimising marketing campaigns.",
+      "Understanding of marketing funnels, conversion metrics, or customer retention.",
+      "Experience with Braze, Iterable, Marketo, or Klaviyo preferred."
     ],
     "benefits": [
-      "Set your own hourly rate",
-      "Flexible schedule — teach when you want",
-      "Payment via Payoneer, PayPal, or bank transfer",
-      "Free tutor profile and student matching"
+      "$20–$40 per hour",
+      "Fully remote and flexible hours",
+      "Part-time contractor engagement",
+      "Contribute to AI model training"
     ]
   },
 
   {
-    "id": 13,
-    "title": "Remote Customer Support Specialist",
-    "company": "Shopify",
-    "initials": "SF",
-    "logo": "green",
-    "department": "Merchant Success",
-    "region": "Remote/International",
-    "location": "Remote · Africa & Global Eligible",
-    "type": "Full-time",
-    "workplace": "Remote",
-    "experience": "Entry level",
-    "posted": "Posted 17 Nov 2026",
-    "salaryMin": 40000,
-    "salaryMax": 55000,
-    "currency": "$",
-    "salaryPeriod": "yr",
-    "visaSponsored": false,
-    "featured": false,
-    "applyUrl": "https://www.shopify.com/careers",
-    "description": "Help Shopify merchants grow their businesses by providing expert support via chat, email, and voice — troubleshooting technical issues, answering billing questions, and guiding store setup.",
-    "responsibilities": [
-      "Respond to merchant inquiries via live chat and email in a timely manner.",
-      "Troubleshoot Shopify store setup, payment, and app integration issues.",
-      "Escalate complex technical issues to specialist teams with clear documentation.",
-      "Maintain high customer satisfaction scores (CSAT) and first-contact resolution rates."
-    ],
-    "requirements": [
-      "Excellent written and verbal English communication skills.",
-      "Strong empathy and problem-solving ability.",
-      "Basic understanding of e-commerce concepts is helpful.",
-      "Reliable high-speed internet and a quiet home workspace."
-    ],
-    "benefits": [
-      "Fully remote — work from home",
-      "Competitive salary in USD",
-      "Health and wellness benefits",
-      "Paid time off and parental leave"
-    ]
-  },
-
-  {
-    "id": 14,
-    "title": "Freelance Social Media Manager",
-    "company": "Fiverr Pro",
-    "initials": "FP",
-    "logo": "dark",
-    "department": "Digital Marketing",
+    "id": 11,
+    "title": "Social and Community Lead",
+    "company": "micro1",
+    "initials": "M1",
+    "logo": "pink",
+    "department": "Social Media & Community",
     "region": "Remote/International",
     "location": "Remote · Worldwide",
-    "type": "Freelance",
+    "type": "Contract",
     "workplace": "Remote",
     "experience": "Intermediate",
-    "posted": "Posted 16 Nov 2026",
+    "posted": "Posted 4 Dec 2026",
     "salaryMin": 20,
-    "salaryMax": 60,
+    "salaryMax": 35,
     "currency": "$",
     "salaryPeriod": "hr",
     "visaSponsored": false,
     "featured": false,
-    "applyUrl": "https://pro.fiverr.com/",
-    "description": "Create and manage social media content, grow follower bases, and run paid ad campaigns for international clients across Instagram, TikTok, LinkedIn, and Facebook.",
+    "applyUrl": "https://micro1.ai/",
+    "description": "Apply your social media, community management, and influencer marketing expertise to an AI training project. Develop realistic marketing scenarios and evaluate how AI systems approach brand communication, audience engagement, and creator partnerships.",
     "responsibilities": [
-      "Develop and schedule engaging content calendars for client social channels.",
-      "Design graphics and write captions aligned with brand voice.",
-      "Monitor analytics and produce monthly performance reports.",
-      "Run and optimise paid social ad campaigns within client budgets."
+      "Develop realistic tasks and scenarios related to social media management and creator partnerships.",
+      "Create and evaluate branded social media content and audience communication strategies.",
+      "Assess community management workflows, response priorities, and escalation decisions.",
+      "Review AI-generated outputs for brand alignment, communication quality, and commercial reasoning."
     ],
     "requirements": [
-      "Proven track record managing social media accounts with growth results.",
-      "Proficiency in Canva, Adobe Express, or similar design tools.",
-      "Knowledge of Meta Ads Manager, TikTok Ads, or LinkedIn Campaign Manager.",
-      "Strong English writing and creative content skills."
+      "Professional experience in social media management, community management, or influencer marketing.",
+      "Hands-on experience managing branded social channels or creator relationships.",
+      "Strong communication and written skills.",
+      "Ability to evaluate marketing decisions and explain reasoning clearly."
     ],
     "benefits": [
-      "Set your own project rates",
-      "Work with international brands",
-      "Secure payment through Fiverr escrow",
-      "Build a global client portfolio"
+      "$20–$35 per hour",
+      "Fully remote and flexible hours",
+      "Part-time contractor engagement",
+      "AI model training project"
     ]
   }
 

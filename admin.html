@@ -291,9 +291,23 @@
     </div>
 
     <!-- Jobs list -->
+    <!-- Vercel sync notice -->
+    <div style="background:#fffbea;border:1px solid #f0d87a;border-radius:12px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:flex-start;gap:12px">
+      <span style="font-size:20px;flex-shrink:0">💡</span>
+      <div style="font-size:12px;color:#7a6010;line-height:1.7">
+        <strong style="color:#5a4500;display:block;margin-bottom:3px">How to publish changes to your live Vercel website</strong>
+        After adding or editing jobs here, click <strong>"⬇ Export jobs.js"</strong> to download the updated file.
+        Then go to your GitHub repo → open <code style="background:#fef9e7;padding:1px 5px;border-radius:4px;font-size:11px">jobs.js</code> → click the pencil (Edit) icon → paste the content → commit.
+        Vercel will auto-redeploy in ~30 seconds and all visitors will see your changes.
+      </div>
+    </div>
+
     <div class="section-header">
       <h2>Job listings <span id="jobCount" style="font-size:13px;color:var(--muted);font-weight:400"></span></h2>
-      <button class="btn btn-primary" id="addJobBtn">+ Add new job</button>
+      <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-ghost" id="exportJobsBtn" title="Download updated jobs.js to publish on Vercel">⬇ Export jobs.js</button>
+        <button class="btn btn-primary" id="addJobBtn">+ Add new job</button>
+      </div>
     </div>
 
     <div class="jobs-table-wrap">
@@ -1089,6 +1103,34 @@ document.getElementById("importXmlInput").addEventListener("change", function ()
   };
   reader.readAsText(file);
   this.value = ""; // reset so same file can be re-imported
+});
+
+// ── Export jobs.js for Vercel deployment ─────────────────────────────────────
+document.getElementById("exportJobsBtn").addEventListener("click", () => {
+  const jobs = loadJobs();
+  if (jobs.length === 0) { toast("⚠ No jobs to export"); return; }
+
+  const header = `// NS Job Link — Job listings data
+// ─────────────────────────────────────────────────────────────────────────────
+// REGION VALUES: "Rwanda" | "Remote/International"
+// To add a job: copy a block, paste before the closing ]; and update all fields.
+// To remove: delete the entire { ... } block including the trailing comma.
+// To edit:   find by title or id and change the values directly.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const JOBS_DATA = `;
+
+  const footer = `;\n`;
+  const content = header + JSON.stringify(jobs, null, 2) + footer;
+
+  const blob = new Blob([content], { type: "application/javascript" });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement("a");
+  a.href     = url;
+  a.download = "jobs.js";
+  a.click();
+  URL.revokeObjectURL(url);
+  toast(`✓ jobs.js downloaded — upload it to GitHub to publish on Vercel`);
 });
 
 // ── Init ──────────────────────────────────────────────────────────────────────
