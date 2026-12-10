@@ -390,12 +390,38 @@
 (function(){
 "use strict";
 
-// Load jobs
+// ── JSONBin configuration ──────────────────────────────────────────────────
+// Replace BIN_ID and API_KEY with your JSONBin.io credentials.
+// Bin must be set to Public on JSONBin so reads work without authentication.
+const JSONBIN_BIN_ID  = "YOUR_BIN_ID_HERE";   // e.g. "6756a1e2acd3cb34a8b8c123"
+const JSONBIN_API_KEY = "YOUR_API_KEY_HERE";   // from jsonbin.io → Account → API Keys
+const JSONBIN_READ_URL  = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
+const JSONBIN_WRITE_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+
+// Load jobs — tries JSONBin first, falls back to jobs.js
 let allJobs = [];
 try {
   const s = localStorage.getItem("nsworklink_jobs");
   allJobs = s ? JSON.parse(s) : (typeof JOBS_DATA !== "undefined" ? JOBS_DATA : []);
 } catch(e) { allJobs = typeof JOBS_DATA !== "undefined" ? JOBS_DATA : []; }
+
+// Fetch latest jobs from JSONBin (overrides localStorage and jobs.js)
+if (JSONBIN_BIN_ID !== "YOUR_BIN_ID_HERE") {
+  fetch(JSONBIN_READ_URL, {
+    headers: { "X-Master-Key": JSONBIN_API_KEY }
+  })
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (data && Array.isArray(data.record) && data.record.length > 0) {
+      allJobs = data.record;
+      // Cache locally so the page loads fast next time
+      try { localStorage.setItem("nsworklink_jobs", JSON.stringify(allJobs)); } catch(e) {}
+      buildSidebar();
+      renderJobs();
+    }
+  })
+  .catch(() => { /* offline or key wrong — keep showing cached/fallback jobs */ });
+}
 
 // Saved jobs
 let savedIds = [];
