@@ -6,6 +6,18 @@
   <title>Find Jobs — NS Job Link</title>
   <meta name="description" content="Browse jobs in Rwanda and remote/international opportunities. Filter by salary, type, location and visa sponsorship. Apply directly to employers.">
   <meta name="robots" content="index, follow">
+
+  <!-- Default Open Graph — updated per-job by JS when ?job=ID is in URL -->
+  <meta property="og:type" content="website" id="ogType">
+  <meta property="og:site_name" content="NS Job Link">
+  <meta property="og:url" content="https://ns-job-link.vercel.app/findjobs.html" id="ogUrl">
+  <meta property="og:title" content="Find Jobs — NS Job Link | Rwanda & Remote" id="ogTitle">
+  <meta property="og:description" content="Browse jobs in Rwanda and remote work worldwide. Apply directly on the employer's website." id="ogDesc">
+  <meta property="og:image" content="https://ns-job-link.vercel.app/logo.png" id="ogImage">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Find Jobs — NS Job Link" id="twTitle">
+  <meta name="twitter:description" content="Browse jobs in Rwanda and remote work worldwide." id="twDesc">
+  <meta name="twitter:image" content="https://ns-job-link.vercel.app/logo.png" id="twImage">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -456,6 +468,15 @@ function getApplyUrl(job){
 }
 
 // Filtering
+function getJobRegion(job){
+  // If region field exists, use it directly
+  if(job.region) return job.region;
+  // Auto-detect: Remote workplace = Remote/International, otherwise Rwanda
+  if(job.workplace==="Remote") return "Remote/International";
+  if((job.location||"").toLowerCase().includes("remote")) return "Remote/International";
+  return "Rwanda";
+}
+
 function matchJob(job){
   const kw = filters.keyword.toLowerCase().trim();
   if(kw){ const hay=[job.title,job.company,job.description,job.location,(job.requirements||[]).join(" ")].join(" ").toLowerCase(); if(!hay.includes(kw)) return false; }
@@ -465,7 +486,7 @@ function matchJob(job){
   if(filters.workplaces.length&&!filters.workplaces.includes(job.workplace)) return false;
   if(filters.experiences.length&&!filters.experiences.includes(job.experience)) return false;
   if(filters.visaOnly&&!job.visaSponsored) return false;
-  if(regionFilter!=="all"&&job.region!==regionFilter) return false;
+  if(regionFilter!=="all"&&getJobRegion(job)!==regionFilter) return false;
   return true;
 }
 
@@ -486,7 +507,7 @@ function buildCard(job){
   const saved = savedIds.includes(job.id);
   const req = (job.requirements||[]).slice(0,2);
   const isHot = job.featured;
-  const regionPill = job.region==="Rwanda"
+  const regionPill = getJobRegion(job)==="Rwanda"
     ? `<span class="pill g">🇷🇼 Rwanda</span>`
     : `<span class="pill" style="background:#e8eeff;color:#2a55e0">🌍 Remote</span>`;
   const lgStyle = job.logoImage ? `style="background:url('${esc(job.logoImage)}') center/contain no-repeat #fff;font-size:0;border:1px solid var(--line)"` : "";
@@ -581,7 +602,7 @@ function openModal(id){
   const applyUrl=getApplyUrl(job);
   const saved=savedIds.includes(job.id);
   const lgStyle=job.logoImage?`style="background:url('${esc(job.logoImage)}') center/contain no-repeat #fff;font-size:0;border:1px solid var(--line)"` :"";
-  const regionPill=job.region==="Rwanda"?`<span class="pill g">🇷🇼 Rwanda</span>`:`<span class="pill" style="background:#e8eeff;color:#2a55e0">🌍 Remote/International</span>`;
+  const regionPill=getJobRegion(job)==="Rwanda"?`<span class="pill g">🇷🇼 Rwanda</span>`:`<span class="pill" style="background:#e8eeff;color:#2a55e0">🌍 Remote/International</span>`;
   document.getElementById("jp").innerHTML=`
     <div class="jh">
       <div>
