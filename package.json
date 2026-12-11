@@ -1,0 +1,8 @@
+{
+  "name": "ns-job-link",
+  "version": "1.0.0",
+  "description": "NS Job Link — Rwanda & Remote Jobs",
+  "engines": {
+    "node": ">=18"
+  }
+}
